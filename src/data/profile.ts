@@ -7,8 +7,8 @@ export const profile = {
   location: "Khan Pursenchey, Phnom Penh",
   email: "namtola4444@gmail.com",
   phone: "0887 991 349",
-  website: "https://www.namtola.dev",
-  websiteLabel: "www.namtola.dev",
+  website: "https://namtola.vercel.app",
+  websiteLabel: "namtola.vercel.app",
   about: [
     "Final-year Computer Science and Engineering student and full-stack developer with hands-on experience in web and back-end development, online payment integration, and server configuration. Strong problem-solving skills, clean-code practices and a fast-learning, detail-oriented approach.",
     "Outside of coding, I enjoy researching the tech field, digital designing in Figma, listening to tech podcasts, learning new tools and techniques, and participating in youth and leadership events.",
@@ -31,7 +31,7 @@ export const profile = {
     { label: "GitHub", href: "https://github.com/it-tola" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/nam-tola-927300388/" },
     { label: "Telegram", href: "https://t.me/tola_nam" },
-    { label: "Website", href: "https://www.namtola.dev" },
+    { label: "Website", href: "https://namtola.vercel.app" },
   ],
   reference: {
     name: "Chen Sienghor",

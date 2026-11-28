@@ -8,12 +8,84 @@ import "./globals.css";
 const kalam = Kalam({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-kalam" });
 const source = Source_Sans_3({ subsets: ["latin"], variable: "--font-source" });
 
-export const metadata: Metadata = { title: `${profile.name} | ${profile.role}`, description: profile.tagline };
+const siteUrl = profile.website;
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: `${profile.name} | ${profile.role}`,
+    template: `%s | ${profile.name}`,
+  },
+  description: profile.tagline,
+  keywords: [
+    "Nam Tola",
+    "Full-Stack Developer",
+    "Software Engineer",
+    "Cambodia Developer",
+    "Phnom Penh",
+    "Spring Boot",
+    "Vue.js",
+    "Angular",
+    "Next.js",
+    "Portfolio",
+  ],
+  authors: [{ name: profile.name, url: siteUrl }],
+  creator: profile.name,
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    url: siteUrl,
+    title: `${profile.name} | ${profile.role}`,
+    description: profile.tagline,
+    siteName: `${profile.name} Portfolio`,
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${profile.name} | ${profile.role}`,
+    description: profile.tagline,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
+    : undefined,
+};
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: profile.name,
+    jobTitle: profile.role,
+    url: siteUrl,
+    email: `mailto:${profile.email}`,
+    telephone: profile.phone,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: profile.location,
+      addressCountry: "KH",
+    },
+    sameAs: profile.socials.map((s) => s.href),
+  };
+
   return (
     <html lang="en" className={`${kalam.variable} ${source.variable}`}>
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <Header />
         <main className="relative z-10">{children}</main>
         <Footer />
