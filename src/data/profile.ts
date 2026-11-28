@@ -1,0 +1,243 @@
+// Single source of truth for Nam Tola's portfolio and CV content.
+export const profile = {
+  name: "Nam Tola",
+  role: "Full-Stack Developer",
+  tagline:
+    "Final-year Computer Science & Engineering student building reliable web applications, REST APIs, and online payment integrations.",
+  location: "Khan Pursenchey, Phnom Penh",
+  email: "namtola4444@gmail.com",
+  phone: "0887 991 349",
+  website: "https://www.namtola.dev",
+  websiteLabel: "www.namtola.dev",
+  about: [
+    "Final-year Computer Science and Engineering student and full-stack developer with hands-on experience in web and back-end development, online payment integration, and server configuration. Strong problem-solving skills, clean-code practices and a fast-learning, detail-oriented approach.",
+    "Outside of coding, I enjoy researching the tech field, digital designing in Figma, listening to tech podcasts, learning new tools and techniques, and participating in youth and leadership events.",
+  ],
+  personalDetails: [
+    { label: "Full Name", value: "Nam Tola" },
+    { label: "Date of Birth", value: "31 Oct 2005" },
+    { label: "Place of Birth", value: "Kampong Thom" },
+    { label: "Gender", value: "Male" },
+    { label: "Nationality", value: "Khmer" },
+    { label: "Marital Status", value: "Single" },
+  ],
+  facts: [
+    "Location: Khan Pursenchey, Phnom Penh",
+    "Education: B.Sc. Computer Science (RUPP)",
+    "Focus: Full-stack web, APIs & payments",
+    "Languages: Khmer (Native), English (Intermediate)",
+  ],
+  socials: [
+    { label: "GitHub", href: "https://github.com/it-tola" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/nam-tola-927300388/" },
+    { label: "Telegram", href: "https://t.me/tola_nam" },
+    { label: "Website", href: "https://www.namtola.dev" },
+  ],
+  reference: {
+    name: "Chen Sienghor",
+    role: "Senior Backend Engineer, Farmer1st.org",
+    phone: "096 717 7167",
+    email: "chensienghor@gmail.com",
+  },
+};
+
+export const nav = [
+  { label: "About", href: "/#about" },
+  { label: "Projects", href: "/#projects" },
+  { label: "Journey", href: "/#journey" },
+  { label: "Skills", href: "/#skills" },
+  { label: "Certificates", href: "/#certificates" },
+  { label: "Contact", href: "/#contact" },
+];
+
+export type Project = {
+  slug: string;
+  title: string;
+  summary: string;
+  description: string;
+  year: string;
+  role: string;
+  tags: string[];
+  highlights: string[];
+  live?: string;
+  repo?: string;
+};
+
+export const projects: Project[] = [
+  {
+    slug: "shop-kh",
+    title: "Shop KH (Capstone Project)",
+    year: "2025 - 2026",
+    role: "Full-Stack Developer",
+    summary:
+      "E-commerce platform with Spring Boot REST APIs, ABA PayWay, real-time support chat, and Kafka notifications.",
+    description:
+      "Capstone e-commerce platform built with Vue.js, Spring Boot, PostgreSQL, and Redis. Covers user, product, catalog, order, and payment management with secure OAuth 2.0 authentication, RBAC, and audit logging.",
+    tags: ["Vue.js", "Spring Boot", "PostgreSQL", "Redis", "Apache Kafka"],
+    highlights: [
+      "Developed REST APIs for user, product, catalog, order, and payment management using Spring Boot.",
+      "Integrated ABA PayWay, Telegram Bot notifications, real-time support chat, and Apache Kafka.",
+      "Implemented OAuth 2.0, Spring Security, RBAC, and audit logging.",
+    ],
+    live: "https://tolaretail.vercel.app",
+  },
+  {
+    slug: "student-management-system",
+    title: "Student Management System",
+    year: "2024 - 2025",
+    role: "Full-Stack Developer (Academic Project)",
+    summary:
+      "Academic management system featuring role-based access, attendance, scoring, and validated batch uploads.",
+    description:
+      "Collaborative academic project built with Angular, Spring Boot, and PostgreSQL to manage teacher and student attendance, scoring, subjects, batches, and audit tracking.",
+    tags: ["Angular", "Spring Boot", "PostgreSQL"],
+    highlights: [
+      "Collaborated with the development team to build role-based access, teacher/student attendance, and scoring management features.",
+      "Implemented subject, batch management, and audit tracking functionalities.",
+      "Developed batch upload with validation, error handling, and failed-record reporting.",
+    ],
+    live: "https://scoring-management-systems.tola-dev001.workers.dev/signin",
+  },
+  {
+    slug: "fishing-shop",
+    title: "Fishing Shop (POS)",
+    year: "2024 - 2025",
+    role: "Full-Stack Developer (Academic Project)",
+    summary:
+      "Point-of-sale web application with Bakong KHQR payment integration, inventory tracking, and RBAC.",
+    description:
+      "Academic point-of-sale application built with HTML, Bootstrap, PHP, and MySQL for sales, payment, and order management with Bakong KHQR integration.",
+    tags: ["HTML", "Bootstrap", "PHP", "MySQL", "Bakong KHQR"],
+    highlights: [
+      "Developed a POS application with sales, payment, and order management features.",
+      "Integrated Bakong KHQR payments and inventory tracking.",
+      "Implemented user and admin management with role-based access control.",
+    ],
+  },
+];
+
+export const journey = [
+  {
+    period: "2024 - 2025",
+    title: "Frontend Developer",
+    org: "TOP AUTO 1653",
+    points: [
+      "Developed frontend interfaces for maintenance, employee attendance, and payroll management (Angular, Node.js, MongoDB).",
+      "Built allowance management and theme customization features.",
+      "Improved UI responsiveness, usability, and maintainability.",
+    ],
+  },
+  {
+    period: "2023 - Present",
+    title: "Bachelor of Science in Computer Science",
+    org: "Royal University of Phnom Penh",
+    points: [
+      "Final-year Computer Science and Engineering student focusing on full-stack web development and software engineering.",
+    ],
+  },
+  {
+    period: "2023 - 2024",
+    title: "Full-Stack Development Training",
+    org: "ETECT Center",
+    points: ["Completed hands-on full-stack web development training."],
+  },
+  {
+    period: "2020 - 2023",
+    title: "Graduated BacII",
+    org: "Lycee Treal",
+    points: ["Completed national upper secondary education diploma (BacII)."],
+  },
+];
+
+export const skills = [
+  {
+    group: "Programming",
+    items: ["Java", "PHP", "JavaScript", "TypeScript", "Dart", "C++"],
+  },
+  {
+    group: "Backend",
+    items: ["Spring Boot", "Laravel", "Node.js", "RESTful APIs"],
+  },
+  {
+    group: "Frontend",
+    items: ["React.js", "Vue 3", "AngularJS"],
+  },
+  {
+    group: "Database",
+    items: ["MySQL", "PostgreSQL", "MongoDB"],
+  },
+  {
+    group: "Tools & DevOps",
+    items: ["Git", "GitHub", "Docker", "Jenkins", "AWS (EC2, S3)"],
+  },
+  {
+    group: "Others",
+    items: ["Figma", "ABA PayWay", "Bakong KHQR"],
+  },
+  {
+    group: "Soft Skills & Workflow",
+    items: [
+      "Teamwork",
+      "Critical thinking",
+      "Problem solving",
+      "Communication",
+      "Task management",
+      "Agile & SDLC",
+    ],
+  },
+  {
+    group: "Languages",
+    items: ["Khmer (Native)", "English (Intermediate)"],
+  },
+];
+
+export const certificates = [
+  {
+    title: "AWS Academy Graduate - Cloud Foundations",
+    issuer: "AWS Academy",
+    year: "2026",
+    href: "/certificates/aws-cloud-foundations.pdf",
+  },
+  {
+    title: "CCNA: Switching, Routing, and Wireless Essentials",
+    issuer: "Cisco Networking Academy",
+    year: "2026",
+    href: "/certificates/ccna-srwe.pdf",
+  },
+  {
+    title: "CCNA: Introduction to Networks",
+    issuer: "Cisco Networking Academy",
+    year: "2025",
+    href: "/certificates/ccna-itn.pdf",
+  },
+  {
+    title: "Software Engineer",
+    issuer: "HackerRank",
+    year: "2025",
+    href: "/certificates/software-engineer.pdf",
+  },
+  {
+    title: "Software Engineer Intern",
+    issuer: "HackerRank",
+    year: "2025",
+    href: "/certificates/software-engineer-intern.pdf",
+  },
+  {
+    title: "REST API (Intermediate)",
+    issuer: "HackerRank",
+    year: "2025",
+    href: "/certificates/rest-api-intermediate.pdf",
+  },
+  {
+    title: "SQL (Advanced)",
+    issuer: "HackerRank",
+    year: "2025",
+    href: "/certificates/sql-advanced.pdf",
+  },
+  {
+    title: "SQL (Basic)",
+    issuer: "HackerRank",
+    year: "2025",
+    href: "/certificates/sql-basic.pdf",
+  },
+];
