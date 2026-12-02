@@ -1,10 +1,40 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 import { projects } from "@/data/profile";
 import { NotebookCard } from "@/components/ui/NotebookCard";
 import { Tag } from "@/components/ui/Tag";
 
 export const generateStaticParams = () => projects.map((p) => ({ slug: p.slug }));
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const project = projects.find((item) => item.slug === slug);
+  if (!project) notFound();
+
+  const url = `/projects/${project.slug}`;
+
+  return {
+    title: project.title,
+    description: project.summary,
+    alternates: { canonical: url },
+    openGraph: {
+      type: "article",
+      url,
+      title: project.title,
+      description: project.summary,
+    },
+    twitter: {
+      card: "summary",
+      title: project.title,
+      description: project.summary,
+    },
+  };
+}
 
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
