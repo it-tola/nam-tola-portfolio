@@ -1,12 +1,18 @@
 import type { Metadata } from "next";
-import { Caveat, Source_Sans_3 } from "next/font/google";
+import { Source_Sans_3 } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { profile } from "@/data/profile";
-// @ts-expect-error CSS side-effect imports are handled by Next.js at build time.
+import localFont from "next/font/local";
+
+const caveat = localFont({
+  src: "./fonts/Caveat,Inter,JetBrains_Mono,Kantumruy_Pro,Roboto/Caveat/Caveat-VariableFont_wght.ttf",
+  variable: "--font-caveat",
+  display: "swap",
+});
 import "./globals.css";
 
-const caveat = Caveat({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-caveat" });
+// const caveat = Caveat({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-caveat" });
 const source = Source_Sans_3({ subsets: ["latin"], variable: "--font-source" });
 
 const siteUrl = profile.website;
