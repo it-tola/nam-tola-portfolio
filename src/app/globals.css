@@ -9,7 +9,7 @@
   --color-brand-soft: #e0e7ff;
   --color-marker: #ffe45e;
   --color-margin: #d6336c;
-  --font-display: var(--font-kalam), cursive;
+  --font-display: var(--font-caveat), cursive;
   --font-sans: var(--font-source), system-ui, sans-serif;
 }
 
@@ -48,3 +48,15 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; }
 }
 .btn:hover { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--color-ink); }
 .btn-brand { background: var(--color-brand); color: #fff; }
+
+.notebook-lines {
+  border: 0;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 31px,
+    rgba(37, 71, 208, 0.18) 31px,
+    rgba(37, 71, 208, 0.18) 32px
+  );
+  background-position: 0 4px;
+}
