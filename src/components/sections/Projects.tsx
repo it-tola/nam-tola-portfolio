@@ -98,9 +98,9 @@ export function Projects() {
               </Link>
 
               <div className="flex items-center gap-2">
-                {p.github && (
+                {p.repo && (
                   <a
-                    href={p.github}
+                    href={p.repo}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${p.title} source code on GitHub`}
