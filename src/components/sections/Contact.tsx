@@ -20,13 +20,6 @@ export function Contact() {
               </a>
             </p>
           </div>
-          <NotebookCard className="bg-paper/90 p-4 text-sm">
-            <h3 className="text-xl font-bold">Reference</h3>
-            <p className="mt-1 font-semibold">{profile.reference.name}</p>
-            <p className="text-muted">{profile.reference.role}</p>
-            <p className="mt-1 text-muted">Phone: {profile.reference.phone}</p>
-            <p className="text-muted">Email: {profile.reference.email}</p>
-          </NotebookCard>
         </div>
         <NotebookCard tape><ContactForm /></NotebookCard>
       </div>

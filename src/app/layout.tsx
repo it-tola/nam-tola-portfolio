@@ -94,7 +94,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <Header />
-        <main className="relative z-10">{children}</main>
+        <main className="motion-page relative z-10">{children}</main>
         <Footer />
       </body>
     </html>

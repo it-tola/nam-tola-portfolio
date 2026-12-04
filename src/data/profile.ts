@@ -1,3 +1,6 @@
+import type { StaticImageData } from "next/image";
+import fixmaDashboard from "@/assets/image.png";
+
 // Single source of truth for Nam Tola's portfolio and CV content.
 export const profile = {
   name: "Nam Tola",
@@ -13,32 +16,12 @@ export const profile = {
     "Final-year Computer Science and Engineering student and full-stack developer with hands-on experience in web and back-end development, online payment integration, and server configuration. Strong problem-solving skills, clean-code practices and a fast-learning, detail-oriented approach.",
     "Outside of coding, I enjoy researching the tech field, digital designing in Figma, listening to tech podcasts, learning new tools and techniques, and participating in youth and leadership events.",
   ],
-  personalDetails: [
-    { label: "Full Name", value: "Nam Tola" },
-    { label: "Date of Birth", value: "31 Oct 2005" },
-    { label: "Place of Birth", value: "Kampong Thom" },
-    { label: "Gender", value: "Male" },
-    { label: "Nationality", value: "Khmer" },
-    { label: "Marital Status", value: "Single" },
-  ],
-  facts: [
-    "Location: Khan Pursenchey, Phnom Penh",
-    "Education: B.Sc. Computer Science (RUPP)",
-    "Focus: Full-stack web, APIs & payments",
-    "Languages: Khmer (Native), English (Intermediate)",
-  ],
   socials: [
     { label: "GitHub", href: "https://github.com/it-tola" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/nam-tola-927300388/" },
     { label: "Telegram", href: "https://t.me/tola_nam" },
     { label: "Website", href: "https://namtola.vercel.app" },
   ],
-  reference: {
-    name: "Chen Sienghor",
-    role: "Senior Backend Engineer, Farmer1st.org",
-    phone: "096 717 7167",
-    email: "chensienghor@gmail.com",
-  },
 };
 
 export const nav = [
@@ -59,11 +42,32 @@ export type Project = {
   role: string;
   tags: string[];
   highlights: string[];
+  image?: StaticImageData;
   live?: string;
+  demoLabel?: string;
   repo?: string;
 };
 
 export const projects: Project[] = [
+  {
+    slug: "loan-origination-system",
+    title: "Loan Origination System",
+    year: "2026",
+    role: "UI/UX Design Concept",
+    summary:
+      "A commercial loan origination dashboard concept for tracking applications, underwriting, approvals, and disbursements.",
+    description:
+      "A Figma design concept for a commercial loan origination system, with a dashboard for loan application activity, underwriting status, approval trends, and disbursement reporting.",
+    tags: ["Figma", "UI/UX Design", "Fintech"],
+    highlights: [
+      "Designed an overview dashboard for loan application and disbursement activity.",
+      "Organized workflows for applications, customer records, underwriting, approvals, and loan offers.",
+      "Presented application status and portfolio trends through summary metrics and charts.",
+    ],
+    image: fixmaDashboard,
+    live: "https://www.figma.com/board/j8ygOm8ciRKtYFsZfXbbGC/loan-origination-system?node-id=0-1&t=bW6FPls1yJwSZ6Ol-1",
+    demoLabel: "View Figma demo",
+  },
   {
     slug: "shop-kh",
     title: "Shop KH (Capstone Project)",

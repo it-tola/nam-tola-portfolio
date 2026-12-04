@@ -26,7 +26,7 @@ export function ContactForm() {
     }
   }
 
-  const line = "mt-1 w-full border-0 border-b-2 border-dashed border-ink/35 bg-transparent px-1 py-2 text-base outline-none focus:border-brand focus:ring-0";
+  const field = "mt-1 w-full rounded-md border border-ink/35 bg-white/70 px-3 py-2 text-base outline-none focus:border-brand focus:ring-2 focus:ring-brand/20";
 
   return (
     <form onSubmit={onSubmit} className="notebook-form space-y-5" aria-label="Contact form">
@@ -37,12 +37,12 @@ export function ContactForm() {
 
       <label className="block">
         <span className="text-lg font-bold" style={{ fontFamily: "var(--font-caveat)" }}>Name</span>
-        <input name="name" required placeholder="Who is writing?" className={line} />
+        <input name="name" required placeholder="Who is writing?" className={field} />
       </label>
 
       <label className="block">
         <span className="text-lg font-bold" style={{ fontFamily: "var(--font-caveat)" }}>Email</span>
-        <input name="email" type="email" required placeholder="your@email.com" className={line} />
+        <input name="email" type="email" required placeholder="your@email.com" className={field} />
       </label>
 
       <label className="block">
@@ -52,7 +52,7 @@ export function ContactForm() {
           required
           rows={5}
           placeholder="Write your message here..."
-          className={`${line} resize-y notebook-lines py-2 leading-8`}
+          className={`${field} resize-y notebook-lines leading-8`}
         />
       </label>
 
