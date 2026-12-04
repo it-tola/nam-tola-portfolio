@@ -8,7 +8,7 @@ export const profile = {
   tagline:
     "Final-year Computer Science & Engineering student building reliable web applications, REST APIs, and online payment integrations.",
   location: "Khan Pursenchey, Phnom Penh",
-  email: "namtola4444@gmail.com",
+  email: "namtola.dev@gmail.com",
   phone: "0887 991 349",
   website: "https://namtola.vercel.app",
   websiteLabel: "namtola.vercel.app",
@@ -177,21 +177,6 @@ export const skills = [
   {
     group: "Others",
     items: ["Figma", "ABA PayWay", "Bakong KHQR"],
-  },
-  {
-    group: "Soft Skills & Workflow",
-    items: [
-      "Teamwork",
-      "Critical thinking",
-      "Problem solving",
-      "Communication",
-      "Task management",
-      "Agile & SDLC",
-    ],
-  },
-  {
-    group: "Languages",
-    items: ["Khmer (Native)", "English (Intermediate)"],
   },
 ];
 

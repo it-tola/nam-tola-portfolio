@@ -1,6 +1,14 @@
+import Image from "next/image";
+import abaPaywayIcon from "@/assets/iconsAba.png";
+import bakongIcon from "@/assets/barkongIcon.png";
 import { skills } from "@/data/profile";
 import { Section } from "@/components/ui/Section";
 import { NotebookCard } from "@/components/ui/NotebookCard";
+
+const paymentIcons = {
+  "ABA PayWay": abaPaywayIcon,
+  "Bakong KHQR": bakongIcon,
+};
 
 const technologyIcons: Record<string, string> = {
   Java: "java/java-original",
@@ -49,7 +57,9 @@ export function Skills() {
             <div className="relative z-10 grid grid-cols-2 gap-2 sm:grid-cols-3">
               {s.items.map((item) => {
                 const icon = technologyIcons[item];
-                const isTechnology = Boolean(icon);
+                const paymentIcon =
+                  item === "ABA PayWay" || item === "Bakong KHQR" ? paymentIcons[item] : undefined;
+                const isTechnology = Boolean(icon || paymentIcon);
 
                 return (
                   <div
@@ -60,7 +70,15 @@ export function Skills() {
                         : "flex min-h-11 items-center rounded-full border border-brand/25 bg-brand-soft px-3 py-1.5 text-xs font-semibold text-brand"
                     }
                   >
-                    {icon ? (
+                    {paymentIcon ? (
+                      <Image
+                        src={paymentIcon}
+                        alt=""
+                        width={24}
+                        height={24}
+                        className="h-5 w-5 shrink-0 rounded-sm object-contain"
+                      />
+                    ) : icon ? (
                       <img
                         src={`https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${icon}.svg`}
                         alt=""
