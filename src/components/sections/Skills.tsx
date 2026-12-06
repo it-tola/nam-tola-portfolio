@@ -1,9 +1,16 @@
 import Image from "next/image";
+import { Caveat, JetBrains_Mono } from "next/font/google";
 import abaPaywayIcon from "@/assets/iconsAba.png";
 import bakongIcon from "@/assets/barkongIcon.png";
 import { skills } from "@/data/profile";
-import { Section } from "@/components/ui/Section";
-import { NotebookCard } from "@/components/ui/NotebookCard";
+
+const hand = Caveat({ subsets: ["latin"], weight: ["600", "700"] });
+const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["500", "600"] });
+
+const devicon = (path: string) =>
+  `https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${path}.svg`;
+// Brand-coloured single-colour icons for things Devicon doesn't have
+const simple = (slug: string, hex: string) => `https://cdn.simpleicons.org/${slug}/${hex}`;
 
 const paymentIcons = {
   "ABA PayWay": abaPaywayIcon,
@@ -11,93 +18,121 @@ const paymentIcons = {
 };
 
 const technologyIcons: Record<string, string> = {
-  Java: "java/java-original",
-  PHP: "php/php-original",
-  JavaScript: "javascript/javascript-original",
-  TypeScript: "typescript/typescript-original",
-  Dart: "dart/dart-original",
-  "C++": "cplusplus/cplusplus-original",
-  "Spring Boot": "spring/spring-original",
-  Laravel: "laravel/laravel-original",
-  "Node.js": "nodejs/nodejs-original",
-  Vue: "vuejs/vuejs-original",
-  "Vue 3": "vuejs/vuejs-original",
-  "React.js": "react/react-original",
-  AngularJS: "angularjs/angularjs-original",
-  MySQL: "mysql/mysql-original",
-  PostgreSQL: "postgresql/postgresql-original",
-  MongoDB: "mongodb/mongodb-original",
-  Git: "git/git-original",
-  GitHub: "github/github-original",
-  Docker: "docker/docker-original",
-  Jenkins: "jenkins/jenkins-original",
-  "AWS (EC2, S3)": "amazonwebservices/amazonwebservices-original-wordmark",
-  Figma: "figma/figma-original",
+  // Backend
+  Java: devicon("java/java-original"),
+  "Spring Boot": devicon("spring/spring-original"),
+  PHP: devicon("php/php-original"),
+  Laravel: devicon("laravel/laravel-original"),
+  "Node.js / Express": devicon("nodejs/nodejs-original"),
+  "Node.js": devicon("nodejs/nodejs-original"),
+  "Dart Frog": devicon("dart/dart-original"),
+  Vania: devicon("dart/dart-original"),
+  "JWT Auth": simple("jsonwebtokens", "D63AFF"),
+
+  // Frontend
+  JavaScript: devicon("javascript/javascript-original"),
+  TypeScript: devicon("typescript/typescript-original"),
+  React: devicon("react/react-original"),
+  "React.js": devicon("react/react-original"),
+  "Next.js": devicon("nextjs/nextjs-original"),
+  "Tailwind CSS": devicon("tailwindcss/tailwindcss-original"),
+  "Redux Toolkit": devicon("redux/redux-original"),
+  Vue: devicon("vuejs/vuejs-original"),
+  "Vue 3": devicon("vuejs/vuejs-original"),
+  AngularJS: devicon("angularjs/angularjs-original"),
+  Dart: devicon("dart/dart-original"),
+  "C++": devicon("cplusplus/cplusplus-original"),
+
+  // Mobile App
+  Flutter: devicon("flutter/flutter-original"),
+
+  // Data
+  MySQL: devicon("mysql/mysql-original"),
+  PostgreSQL: devicon("postgresql/postgresql-original"),
+  MongoDB: devicon("mongodb/mongodb-original"),
+
+  // Cloud & DevOps
+  Docker: devicon("docker/docker-original"),
+  AWS: devicon("amazonwebservices/amazonwebservices-original"),
+  "AWS EC2": devicon("amazonwebservices/amazonwebservices-original"),
+  "AWS S3": devicon("amazonwebservices/amazonwebservices-original"),
+  "AWS (EC2, S3)": devicon("amazonwebservices/amazonwebservices-original"),
+  "CI/CD": simple("githubactions", "2088FF"),
+  Jenkins: devicon("jenkins/jenkins-original"),
+
+  // Tools
+  Git: devicon("git/git-original"),
+  GitHub: devicon("github/github-original"),
+  Postman: simple("postman", "FF6C37"),
+  Figma: devicon("figma/figma-original"),
 };
+
+const chipClass =
+  "inline-flex items-center gap-2 border border-neutral-800 bg-[#fbf9f3] px-3 py-1.5 " +
+  "text-sm font-semibold leading-none text-neutral-800 transition duration-150 " +
+  "hover:-translate-x-px hover:-translate-y-px hover:bg-white hover:shadow-[3px_3px_0_0_#262626]";
+
+const iconClass = "h-4 w-4 shrink-0 object-contain";
 
 export function Skills() {
   return (
-    <Section id="skills" title="Skills">
-      <div className="grid gap-6 sm:grid-cols-2">
-        {skills.map((s) => (
-          <NotebookCard
-            key={s.group}
-            className="relative overflow-hidden transition-transform duration-200 hover:-translate-y-1"
-          >
-            {/* Subtle background watermark stamp */}
-            <span
-              aria-hidden="true"
-              className="pointer-events-none select-none absolute -right-3 -bottom-2 -rotate-12 text-4xl font-black tracking-widest uppercase text-brand opacity-[0.04]"
-            >
-              {s.group}
-            </span>
+    <section
+      id="skills"
+      className={`${mono.className} relative overflow-hidden px-5 py-14 text-neutral-800 sm:px-8`}
+    >
+      <div className="mx-auto max-w-5xl">
+        {/* Heading */}
+        <div className="mb-10 flex flex-wrap items-end gap-x-4 gap-y-1">
+          <h2 className={`${hand.className} -rotate-2 text-6xl font-bold leading-none`}>Stack</h2>
+          <p className={`${hand.className} -rotate-2 pb-1 text-xl font-semibold text-red-600`}>
+            hover a chip, it lifts <span aria-hidden="true">✦</span>
+          </p>
+        </div>
 
-            <h3 className="relative z-10 mb-3 text-xl font-bold">{s.group}</h3>
+        {/* Groups */}
+        <div className="grid gap-x-16 gap-y-9 sm:grid-cols-2">
+          {skills.map((group) => (
+            <div key={group.group}>
+              <h3 className="mb-3 text-sm font-bold text-neutral-700">{group.group}</h3>
 
-            <div className="relative z-10 grid grid-cols-2 gap-2 sm:grid-cols-3">
-              {s.items.map((item) => {
-                const icon = technologyIcons[item];
-                const paymentIcon =
-                  item === "ABA PayWay" || item === "Bakong KHQR" ? paymentIcons[item] : undefined;
-                const isTechnology = Boolean(icon || paymentIcon);
+              <ul className="flex flex-wrap gap-2">
+                {group.items.map((item) => {
+                  const icon = technologyIcons[item];
+                  const paymentIcon =
+                    item === "ABA PayWay" || item === "Bakong KHQR"
+                      ? paymentIcons[item]
+                      : undefined;
 
-                return (
-                  <div
-                    key={item}
-                    className={
-                      isTechnology
-                        ? "flex min-h-11 items-center gap-2 rounded-md border border-brand/20 bg-white/90 px-2.5 py-1.5 shadow-2xs"
-                        : "flex min-h-11 items-center rounded-full border border-brand/25 bg-brand-soft px-3 py-1.5 text-xs font-semibold text-brand"
-                    }
-                  >
-                    {paymentIcon ? (
-                      <Image
-                        src={paymentIcon}
-                        alt=""
-                        width={24}
-                        height={24}
-                        className="h-5 w-5 shrink-0 rounded-sm object-contain"
-                      />
-                    ) : icon ? (
-                      <img
-                        src={`https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${icon}.svg`}
-                        alt=""
-                        width={18}
-                        height={18}
-                        className="h-4 w-4 shrink-0 object-contain"
-                        loading="lazy"
-                      />
-                    ) : null}
-                    <span className={isTechnology ? "text-xs font-semibold leading-tight" : ""}>
-                      {item}
-                    </span>
-                  </div>
-                );
-              })}
+                  return (
+                    <li key={item} className={chipClass}>
+                      {paymentIcon ? (
+                        <Image
+                          src={paymentIcon}
+                          alt=""
+                          width={20}
+                          height={20}
+                          className="h-4 w-4 shrink-0 rounded-sm object-contain"
+                        />
+                      ) : icon ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={icon}
+                          alt=""
+                          width={16}
+                          height={16}
+                          loading="lazy"
+                          className={iconClass}
+                        />
+                      ) : null}
+                      <span>{item}</span>
+                    </li>
+                  );
+                })}
+              </ul>
             </div>
-          </NotebookCard>
-        ))}
+          ))}
+        </div>
       </div>
-    </Section>
+    </section>
   );
 }

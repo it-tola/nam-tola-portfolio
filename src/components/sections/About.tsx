@@ -30,7 +30,7 @@ export function About() {
 
           <dl className="mt-8 grid gap-3 sm:grid-cols-2">
             {facts.map((f) => (
-              <div key={f.label} className="rounded border-2 border-ink bg-white/70 px-4 py-3">
+              <div key={f.label} className="rounded border-2 border-ink bg-white px-4 py-3">
                 <dt className="font-display text-base text-margin">{f.label}</dt>
                 <dd className="mt-0.5 font-semibold">{f.value}</dd>
               </div>

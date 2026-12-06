@@ -1,27 +1,101 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-paper: #fdfdfb;
-  --color-grid: #d3e4f3;
-  --color-ink: #1c2540;
-  --color-muted: #566079;
-  --color-brand: #2547d0;
-  --color-brand-soft: #e0e7ff;
-  --color-marker: #ffe45e;
-  --color-margin: #d6336c;
+  --color-paper: var(--theme-paper);
+  --color-grid: var(--theme-grid);
+  --color-ink: var(--theme-ink);
+  --color-muted: var(--theme-muted);
+  --color-brand: var(--theme-brand);
+  --color-brand-soft: var(--theme-brand-soft);
+  --color-marker: var(--theme-marker);
+  --color-margin: var(--theme-margin);
   --font-display: var(--font-caveat), cursive;
   --font-sans: var(--font-source), system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --theme-paper: #fdfdfb;
+  --theme-grid: #d3e4f3;
+  --theme-ink: #1c2540;
+  --theme-muted: #566079;
+  --theme-brand: #2547d0;
+  --theme-brand-soft: #e0e7ff;
+  --theme-marker: #ffe45e;
+  --theme-margin: #d6336c;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --theme-paper: #111827;
+    --theme-grid: #263449;
+    --theme-ink: #e5e7eb;
+    --theme-muted: #aab5c7;
+    --theme-brand: #8ba5ff;
+    --theme-brand-soft: #25335f;
+    --theme-marker: #665b24;
+    --theme-margin: #f184a6;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --theme-paper: #111827;
+  --theme-grid: #263449;
+  --theme-ink: #e5e7eb;
+  --theme-muted: #aab5c7;
+  --theme-brand: #8ba5ff;
+  --theme-brand-soft: #25335f;
+  --theme-marker: #665b24;
+  --theme-margin: #f184a6;
+}
+
+/* Keep paper surfaces readable when the system or selected theme is dark. */
+:root[data-theme="dark"] .bg-white,
+:root[data-theme="dark"] .bg-white\/70,
+:root[data-theme="dark"] .bg-white\/90,
+:root[data-theme="dark"] .bg-\[\#f0ece3\],
+:root[data-theme="dark"] .bg-\[\#f9f6ee\],
+:root[data-theme="dark"] .bg-\[\#fbf9f3\],
+:root[data-theme="dark"] .bg-\[\#f8f5ec\] {
+  background-color: #1f2937;
+}
+:root[data-theme="dark"] .text-neutral-900,
+:root[data-theme="dark"] .text-neutral-800,
+:root[data-theme="dark"] .text-neutral-700,
+:root[data-theme="dark"] .text-neutral-600 {
+  color: #e5e7eb;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .bg-white,
+  :root:not([data-theme]) .bg-white\/70,
+  :root:not([data-theme]) .bg-white\/90,
+  :root:not([data-theme]) .bg-\[\#f0ece3\],
+  :root:not([data-theme]) .bg-\[\#f9f6ee\],
+  :root:not([data-theme]) .bg-\[\#fbf9f3\],
+  :root:not([data-theme]) .bg-\[\#f8f5ec\] {
+    background-color: #1f2937;
+  }
+  :root:not([data-theme]) .text-neutral-900,
+  :root:not([data-theme]) .text-neutral-800,
+  :root:not([data-theme]) .text-neutral-700,
+  :root:not([data-theme]) .text-neutral-600 {
+    color: #e5e7eb;
+  }
 }
 
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 body {
+  min-height: 100vh;
   background-color: var(--color-paper);
   background-image:
     linear-gradient(var(--color-grid) 1px, transparent 1px),
     linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
   background-size: 28px 28px;
+  background-attachment: fixed;
   color: var(--color-ink);
   font-family: var(--font-sans);
   line-height: 1.65;

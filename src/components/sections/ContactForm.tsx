@@ -1,31 +1,42 @@
 "use client";
 import { useState } from "react";
 
+const topics = ["Project idea", "Freelance", "Say hi"] as const;
+type Topic = (typeof topics)[number];
 type Status = "idle" | "sending" | "ok" | "error";
 
-const label = "block text-sm font-semibold text-ink";
-const field =
-  "mt-1.5 w-full rounded-lg border border-ink/20 bg-white px-3.5 py-2.5 text-base text-ink " +
-  "placeholder:text-muted/70 transition focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/15 " +
+const labelClass = "block text-xs font-semibold uppercase tracking-widest text-neutral-700";
+const fieldClass =
+  "mt-2 w-full border-0 border-b border-dashed border-neutral-800 bg-transparent px-0 py-1.5 " +
+  "text-base text-neutral-900 placeholder:text-neutral-500 transition " +
+  "focus:border-solid focus:border-red-600 focus:bg-white/40 focus:outline-none " +
   "disabled:cursor-not-allowed disabled:opacity-60";
 
 export function ContactForm() {
+  const [topic, setTopic] = useState<Topic>("Project idea");
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
+    const data = new FormData(form);
+
     setStatus("sending");
     setError("");
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        body: JSON.stringify({
+          name: String(data.get("name") || "").trim() || "Anonymous",
+          email: data.get("reply_to"),
+          message: `[${topic}] ${data.get("message")}`,
+          website: data.get("website"), // honeypot
+        }),
       });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.error || "Could not send your message.");
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(json.error || "Could not send your note.");
       form.reset();
       setStatus("ok");
     } catch (err) {
@@ -37,40 +48,77 @@ export function ContactForm() {
   const sending = status === "sending";
 
   return (
-    <form onSubmit={onSubmit} className="notebook-form space-y-5" aria-label="Contact form">
-      <div>
-        <h3 className="text-xl font-bold">Send me a message</h3>
-        <p className="mt-1 text-sm text-muted">Share a few details and I&apos;ll reply by email.</p>
+    <form
+      onSubmit={onSubmit}
+      aria-label="Quick note"
+      className="relative border-2 border-ink bg-[#f0ece3] px-6 pb-6 pt-7 shadow-[4px_4px_0_var(--color-ink)] md:rotate-[1deg]"
+    >
+      {/* Tape */}
+      <span
+        aria-hidden="true"
+        className="absolute -top-3.5 left-[14%] h-7 w-28 -rotate-1 opacity-90"
+        style={{
+          backgroundColor: "#e9dca8",
+          backgroundImage:
+            "repeating-linear-gradient(90deg, rgba(255,255,255,0.25) 0 3px, transparent 3px 6px)",
+        }}
+      />
+
+      <div className="flex items-baseline justify-between gap-3">
+        <p className="-rotate-3 font-display text-2xl font-semibold text-red-600">quick note</p>
+        <p className="text-sm font-semibold text-neutral-600">@tola_nam</p>
       </div>
 
-      <fieldset disabled={sending} className="space-y-5">
-        <div className="grid gap-5 sm:grid-cols-2">
+      {/* Topic */}
+      <div role="group" aria-label="Topic" className="mt-3 flex flex-wrap gap-2">
+        {topics.map((t) => {
+          const active = t === topic;
+          return (
+            <button
+              key={t}
+              type="button"
+              aria-pressed={active}
+              onClick={() => setTopic(t)}
+              className={
+                "border px-3 py-1.5 text-sm font-semibold leading-none transition " +
+                (active
+                  ? "border-neutral-900 bg-neutral-900 text-white"
+                  : "border-neutral-500 bg-[#f9f6ee] text-neutral-800 hover:border-neutral-900 hover:bg-white")
+              }
+            >
+              {t}
+            </button>
+          );
+        })}
+      </div>
+
+      <fieldset disabled={sending} className="mt-5 space-y-5">
+        <div className="grid gap-x-6 gap-y-5 sm:grid-cols-2">
           <label className="block">
-            <span className={label}>Name</span>
-            <input name="name" required autoComplete="name" placeholder="Your name" className={field} />
+            <span className={labelClass}>Name</span>
+            <input name="name" autoComplete="name" placeholder="Your name" className={fieldClass} />
           </label>
 
           <label className="block">
-            <span className={label}>Email</span>
+            <span className={labelClass}>Reply to *</span>
             <input
-              name="email"
-              type="email"
+              name="reply_to"
               required
               autoComplete="email"
-              placeholder="you@example.com"
-              className={field}
+              placeholder="@handle or email"
+              className={fieldClass}
             />
           </label>
         </div>
 
         <label className="block">
-          <span className={label}>Message</span>
+          <span className={labelClass}>Message *</span>
           <textarea
             name="message"
             required
-            rows={5}
-            placeholder="How can I help?"
-            className={`${field} resize-y leading-relaxed`}
+            rows={4}
+            placeholder="Write your note..."
+            className={`${fieldClass} resize-none leading-relaxed`}
           />
         </label>
       </fieldset>
@@ -80,11 +128,11 @@ export function ContactForm() {
         <input name="website" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
+      <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
         <button
           type="submit"
           disabled={sending}
-          className="btn btn-brand !inline-flex !w-full !items-center !justify-center !gap-2 disabled:cursor-not-allowed disabled:opacity-60 sm:!w-auto"
+          className="inline-flex items-center gap-2 bg-neutral-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:-translate-y-px hover:shadow-[3px_3px_0_0_#dc2626] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 disabled:hover:shadow-none"
         >
           {sending ? (
             <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 animate-spin" fill="none" stroke="currentColor" strokeWidth="3">
@@ -97,19 +145,12 @@ export function ContactForm() {
               <path d="M22 2 11 13" />
             </svg>
           )}
-          {sending ? "Sending..." : "Send message"}
+          {sending ? "Sending..." : "Send"}
         </button>
 
-        <p role="status" aria-live="polite" className="min-h-6 text-sm font-medium">
-          {status === "ok" && (
-            <span className="inline-flex items-center gap-1.5 text-emerald-700">
-              <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                <path d="m5 12 5 5 9-10" />
-              </svg>
-              Message sent. Thank you!
-            </span>
-          )}
-          {status === "error" && <span className="text-margin">{error}</span>}
+        <p role="status" aria-live="polite" className="min-h-6 text-sm font-semibold">
+          {status === "ok" && <span className="text-emerald-700">Note sent. Thank you!</span>}
+          {status === "error" && <span className="text-red-600">{error}</span>}
         </p>
       </div>
     </form>

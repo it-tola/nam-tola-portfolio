@@ -5,11 +5,12 @@ import fixmaDashboard from "@/assets/image.png";
 export const profile = {
   name: "Nam Tola",
   role: "Full-Stack Developer",
+  openToWork: true,
   tagline:
     "Final-year Computer Science & Engineering student building reliable web applications, REST APIs, and online payment integrations.",
   location: "Khan Pursenchey, Phnom Penh",
-  email: "namtola.dev@gmail.com",
-  phone: "0887 991 349",
+  email: "namtola4444@gmail.com",
+  phone: "887991349",
   website: "https://namtola.vercel.app",
   websiteLabel: "namtola.vercel.app",
   about: [
@@ -29,7 +30,6 @@ export const nav = [
   { label: "Projects", href: "/#projects" },
   { label: "Journey", href: "/#journey" },
   { label: "Skills", href: "/#skills" },
-  { label: "Certificates", href: "/#certificates" },
   { label: "Contact", href: "/#contact" },
 ];
 
@@ -155,31 +155,30 @@ export const journey = [
 
 export const skills = [
   {
-    group: "Programming",
-    items: ["Java", "PHP", "JavaScript", "TypeScript", "Dart", "C++"],
-  },
-  {
     group: "Backend",
-    items: ["Spring Boot", "Laravel", "Node.js", "RESTful APIs"],
+    items: ["Java", "Spring Boot", "PHP", "Laravel", "Node.js / Express", "Dart Frog", "Vania", "JWT Auth"],
   },
   {
     group: "Frontend",
-    items: ["React.js", "Vue 3", "AngularJS"],
+    items: ["TypeScript", "React", "Next.js", "Tailwind CSS", "Redux Toolkit"],
   },
   {
-    group: "Database",
-    items: ["MySQL", "PostgreSQL", "MongoDB"],
+    group: "Mobile App",
+    items: ["Vue 3", "Flutter"],
   },
   {
-    group: "Tools & DevOps",
-    items: ["Git", "GitHub", "Docker", "Jenkins", "AWS (EC2, S3)"],
+    group: "Data",
+    items: ["PostgreSQL", "MongoDB"],
   },
   {
-    group: "Others",
-    items: ["Figma", "ABA PayWay", "Bakong KHQR"],
+    group: "Cloud & DevOps",
+    items: ["Docker", "AWS EC2", "AWS S3", "CI/CD"],
+  },
+  {
+    group: "Tools",
+    items: ["Git", "GitHub", "Postman"],
   },
 ];
-
 export const certificates = [
   {
     title: "AWS Academy Graduate - Cloud Foundations",
