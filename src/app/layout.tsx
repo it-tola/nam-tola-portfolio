@@ -3,7 +3,6 @@ import { Source_Sans_3 } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { profile } from "@/data/profile";
-import personalLogo from "@/assets/my-personal-logo.jpeg";
 import localFont from "next/font/local";
 
 const caveat = localFont({
@@ -21,9 +20,9 @@ const siteUrl = profile.website;
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   icons: {
-    icon: personalLogo.src,
-    shortcut: personalLogo.src,
-    apple: personalLogo.src,
+    icon: "/favicon.jpg",
+    shortcut: "/favicon.jpg",
+    apple: "/favicon.jpg",
   },
   title: {
     default: `${profile.name} | ${profile.role}`,
