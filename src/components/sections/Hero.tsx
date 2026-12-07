@@ -2,7 +2,6 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import profileImg from "@/assets/proile.png";
 import { profile } from "@/data/profile";
-import { NotebookCard } from "@/components/ui/NotebookCard";
 
 /* Inline SVG brand icons: no CDN, no network request, no next.config changes. */
 const icons: Record<string, ReactNode> = {
@@ -116,29 +115,17 @@ export function Hero() {
 
       {/* Photo card */}
       <div>
-        <NotebookCard className="motion-hero-card motion-card mx-auto max-w-[260px] p-3">
-          <div className="relative overflow-hidden rounded border-2 border-ink bg-white">
-            <Image
-              src={profileImg}
-              alt={`${profile.name} profile photo`}
-              priority
-              className="aspect-[3/4] w-full object-cover object-[center_18%] contrast-[1.03] saturate-[0.88] sepia-[0.12]"
-            />
-            {/* Warm paper tint to match the notebook surface */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#f4efe1]/35 via-transparent to-[#f4efe1]/20 ring-1 ring-inset ring-ink/10"
-            />
-            {"openToWork" in profile && profile.openToWork && (
-              <span className="absolute right-2 top-3 inline-flex -rotate-6 items-center gap-1.5 rounded-sm border border-emerald-800/40 bg-emerald-50 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-emerald-900 shadow-sm">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" aria-hidden="true" />
-                Open to work
-              </span>
-            )}
-          </div>
-          <p className="mt-2 text-center font-display text-lg font-bold">{profile.name}</p>
-          <p className="text-center font-display text-lg font-bold text-brand">Less bugs, more coffee!</p>
-        </NotebookCard>
+        <div className="motion-hero-card mx-auto max-w-[260px]">
+          <Image
+            src={profileImg}
+            alt={`${profile.name} profile photo`}
+            priority
+            className="aspect-[3/4] w-full object-cover object-[center_18%] contrast-[1.03] saturate-[0.88] sepia-[0.12]"
+          />
+          <p className="mt-2 text-center font-display text-lg font-bold text-brand">
+            Less bugs, more coffee!
+          </p>
+        </div>
       </div>
     </section>
   );

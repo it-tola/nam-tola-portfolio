@@ -41,33 +41,71 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const p = projects.find((x) => x.slug === slug);
   if (!p) notFound();
+  const projectNumber = projects.findIndex((item) => item.slug === p.slug) + 1;
   return (
-    <article className="mx-auto max-w-3xl px-6 py-14">
-      <Link href="/#projects" className="font-semibold text-brand underline underline-offset-4">Back to projects</Link>
-      <h1 className="mt-4 flex items-center gap-3 text-5xl font-bold">
-        <TechnologyIcon name={p.tags[0]} className="h-10 min-w-10 text-lg" />
-        <span className="marker">{p.title}</span>
-      </h1>
-      <p className="mt-2 font-display text-xl text-margin">{p.role}, {p.year}</p>
-      <p className="mt-6 text-lg">{p.description}</p>
-      {p.image && (
-        <Image
-          src={p.image}
-          alt={`${p.title} dashboard preview`}
-          className="mt-8 w-full rounded-md border-2 border-ink shadow-[4px_4px_0_var(--color-ink)]"
-          priority
-          sizes="(min-width: 768px) 768px, 100vw"
-        />
-      )}
-      <NotebookCard tape className="mt-8">
-        <h2 className="text-2xl font-bold">Highlights</h2>
-        <ul className="mt-2 list-disc pl-5">{p.highlights.map((h) => <li key={h}>{h}</li>)}</ul>
-        <div className="mt-4 flex flex-wrap gap-2">{p.tags.map((t) => <Tag key={t}>{t}</Tag>)}</div>
-      </NotebookCard>
-      <div className="mt-8 flex gap-4">
-        {p.live && <a href={p.live} target="_blank" rel="noopener noreferrer" className="btn btn-brand">{p.demoLabel ?? "Live demo"}</a>}
-        {p.repo && <a href={p.repo} target="_blank" rel="noopener noreferrer" className="btn">Source code</a>}
-      </div>
+    <article className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
+      <Link href="/#projects" className="inline-flex min-h-11 items-center gap-2 font-semibold text-brand underline underline-offset-4">
+        <span aria-hidden="true">←</span> Back to projects
+      </Link>
+
+      <section className="mt-5 grid min-w-0 grid-cols-1 items-center gap-8 md:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] md:gap-12">
+        <div className="min-w-0">
+          <p className="font-mono text-xs font-semibold uppercase tracking-[.18em] text-muted">
+            Project {String(projectNumber).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
+          </p>
+          <h1 className="mt-3 flex min-w-0 items-start gap-3 text-4xl font-bold leading-tight sm:text-5xl">
+            <TechnologyIcon name={p.tags[0]} className="mt-1 h-9 min-w-9 shrink-0 text-base sm:h-11 sm:min-w-11" />
+            <span className="marker min-w-0 break-words">{p.title}</span>
+          </h1>
+          <p className="mt-3 break-words font-display text-lg text-margin sm:text-xl">{p.role} · {p.year}</p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            {p.live && <a href={p.live} target="_blank" rel="noopener noreferrer" className="btn btn-brand">{p.demoLabel ?? "Live demo"} <span aria-hidden="true">→</span></a>}
+            {p.repo && <a href={p.repo} target="_blank" rel="noopener noreferrer" className="btn">Source code</a>}
+          </div>
+        </div>
+
+        {p.image ? (
+          <div className="relative min-w-0 pt-3">
+            <span aria-hidden="true" className="tape" />
+            <div className="overflow-hidden border-2 border-ink bg-white shadow-[5px_5px_0_var(--color-ink)]">
+              <Image
+                src={p.image}
+                alt={`${p.title} project preview`}
+                className="h-auto w-full object-contain"
+                priority
+                sizes="(min-width: 768px) 50vw, 100vw"
+              />
+            </div>
+            <p className="mt-2 text-right font-display text-sm text-muted">A closer look at the project</p>
+          </div>
+        ) : (
+          <div className="flex aspect-[4/3] items-center justify-center border-2 border-dashed border-ink/30 bg-ink/5 p-6 text-center">
+            <div><TechnologyIcon name={p.tags[0]} className="mx-auto h-14 min-w-14 text-2xl" /><p className="mt-3 font-display text-2xl font-bold">{p.title}</p></div>
+          </div>
+        )}
+      </section>
+
+      <div className="my-10 border-t-2 border-dashed border-ink/30 sm:my-14" />
+
+      <section className="grid min-w-0 grid-cols-1 gap-8 md:grid-cols-[minmax(0,1.35fr)_minmax(260px,.8fr)] md:gap-12">
+        <div className="min-w-0">
+          <h2 className="font-display text-2xl font-bold"><span className="text-margin">//</span> The idea</h2>
+          <p className="mt-3 text-base leading-relaxed text-muted sm:text-lg">{p.description}</p>
+          <div className="mt-8">
+            <h2 className="font-display text-2xl font-bold"><span className="text-margin">//</span> Highlights</h2>
+            <ul className="mt-3 space-y-3 text-muted">
+              {p.highlights.map((highlight) => <li key={highlight} className="flex gap-3"><span className="font-bold text-brand" aria-hidden="true">→</span><span>{highlight}</span></li>)}
+            </ul>
+          </div>
+        </div>
+
+        <NotebookCard tape className="min-w-0 self-start">
+          <h2 className="font-display text-2xl font-bold">Built with</h2>
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {p.tags.map((tag) => <li key={tag}><Tag>{tag}</Tag></li>)}
+          </ul>
+        </NotebookCard>
+      </section>
     </article>
   );
 }

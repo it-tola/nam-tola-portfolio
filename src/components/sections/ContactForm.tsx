@@ -51,7 +51,7 @@ export function ContactForm() {
     <form
       onSubmit={onSubmit}
       aria-label="Quick note"
-      className="relative border-2 border-ink bg-[#f0ece3] px-6 pb-6 pt-7 shadow-[4px_4px_0_var(--color-ink)] md:rotate-[1deg]"
+      className="relative border-2 border-ink bg-[#f0ece3] px-4 pb-5 pt-7 shadow-[4px_4px_0_var(--color-ink)] sm:px-6 sm:pb-6 md:rotate-[1deg]"
     >
       {/* Tape */}
       <span

@@ -14,6 +14,18 @@
 }
 
 :root {
+  color-scheme: dark;
+  --theme-paper: #111827;
+  --theme-grid: #263449;
+  --theme-ink: #e5e7eb;
+  --theme-muted: #aab5c7;
+  --theme-brand: #8ba5ff;
+  --theme-brand-soft: #25335f;
+  --theme-marker: #665b24;
+  --theme-margin: #f184a6;
+}
+
+:root[data-theme="light"] {
   color-scheme: light;
   --theme-paper: #fdfdfb;
   --theme-grid: #d3e4f3;
@@ -36,6 +48,20 @@
     --theme-brand-soft: #25335f;
     --theme-marker: #665b24;
     --theme-margin: #f184a6;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    color-scheme: light;
+    --theme-paper: #fdfdfb;
+    --theme-grid: #d3e4f3;
+    --theme-ink: #1c2540;
+    --theme-muted: #566079;
+    --theme-brand: #2547d0;
+    --theme-brand-soft: #e0e7ff;
+    --theme-marker: #ffe45e;
+    --theme-margin: #d6336c;
   }
 }
 
@@ -67,6 +93,11 @@
 :root[data-theme="dark"] .text-neutral-600 {
   color: #e5e7eb;
 }
+:root[data-theme="dark"] .notebook-card {
+  background-color: #252832;
+  border-color: rgb(255 255 255 / .12);
+  box-shadow: 0 12px 28px rgb(0 0 0 / .2);
+}
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) .bg-white,
   :root:not([data-theme]) .bg-white\/70,
@@ -83,9 +114,14 @@
   :root:not([data-theme]) .text-neutral-600 {
     color: #e5e7eb;
   }
+  :root:not([data-theme]) .notebook-card {
+    background-color: #252832;
+    border-color: rgb(255 255 255 / .12);
+    box-shadow: 0 12px 28px rgb(0 0 0 / .2);
+  }
 }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 body {
@@ -97,7 +133,7 @@ body {
   background-size: 28px 28px;
   background-attachment: fixed;
   color: var(--color-ink);
-  font-family: var(--font-sans);
+  font-family: var(--font-display), var(--font-sans);
   line-height: 1.65;
 }
 

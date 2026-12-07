@@ -38,7 +38,7 @@ const iconButton =
 export function Projects() {
   return (
     <Section id="projects" title="Projects">
-      <div className="grid gap-6 md:grid-cols-3">
+      <div className="grid min-w-0 grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
         {projects.map((p) => (
           <NotebookCard key={p.slug} className="motion-card flex flex-col">
             {/* Preview: same box whether or not there is an image */}
@@ -66,9 +66,9 @@ export function Projects() {
               )}
             </div>
 
-            <h3 className="flex items-center gap-2 text-2xl font-bold">
-              <TechnologyIcon name={p.tags[0]} className="h-7 min-w-7 text-sm" />
-              {p.title}
+            <h3 className="flex min-w-0 items-center gap-2 text-xl font-bold sm:text-2xl">
+              <TechnologyIcon name={p.tags[0]} className="h-7 min-w-7 shrink-0 text-sm" />
+              <span className="min-w-0 break-words">{p.title}</span>
             </h3>
             <p className="mt-1 flex-1 text-muted">{p.summary}</p>
 
@@ -89,7 +89,7 @@ export function Projects() {
             </div>
 
             {/* Actions */}
-            <div className="mt-5 flex items-center justify-between gap-4">
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
               <Link
                 href={`/projects/${p.slug}`}
                 className="font-semibold text-brand underline underline-offset-4"

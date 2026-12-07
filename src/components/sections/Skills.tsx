@@ -1,11 +1,7 @@
 import Image from "next/image";
-import { Caveat, JetBrains_Mono } from "next/font/google";
 import abaPaywayIcon from "@/assets/iconsAba.png";
 import bakongIcon from "@/assets/barkongIcon.png";
 import { skills } from "@/data/profile";
-
-const hand = Caveat({ subsets: ["latin"], weight: ["600", "700"] });
-const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["500", "600"] });
 
 const devicon = (path: string) =>
   `https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${path}.svg`;
@@ -68,9 +64,9 @@ const technologyIcons: Record<string, string> = {
 };
 
 const chipClass =
-  "inline-flex items-center gap-2 border border-neutral-800 bg-[#fbf9f3] px-3 py-1.5 " +
+  "inline-flex items-center gap-2 border border-ink/20 bg-[#fbf9f3] px-3 py-1.5 " +
   "text-sm font-semibold leading-none text-neutral-800 transition duration-150 " +
-  "hover:-translate-x-px hover:-translate-y-px hover:bg-white hover:shadow-[3px_3px_0_0_#262626]";
+  "hover:-translate-x-px hover:-translate-y-px hover:bg-white hover:shadow-[3px_3px_0_var(--color-ink)]";
 
 const iconClass = "h-4 w-4 shrink-0 object-contain";
 
@@ -78,22 +74,23 @@ export function Skills() {
   return (
     <section
       id="skills"
-      className={`${mono.className} relative overflow-hidden px-5 py-14 text-neutral-800 sm:px-8`}
+      className="relative overflow-hidden px-4 py-10 text-neutral-800 sm:px-8 sm:py-14"
     >
       <div className="mx-auto max-w-5xl">
         {/* Heading */}
-        <div className="mb-10 flex flex-wrap items-end gap-x-4 gap-y-1">
-          <h2 className={`${hand.className} -rotate-2 text-6xl font-bold leading-none`}>Stack</h2>
-          <p className={`${hand.className} -rotate-2 pb-1 text-xl font-semibold text-red-600`}>
-            hover a chip, it lifts <span aria-hidden="true">✦</span>
-          </p>
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-x-5 gap-y-2 sm:mb-10">
+          <div className="flex items-baseline gap-3">
+            <span className="font-mono text-xs font-semibold tracking-widest text-margin">04</span>
+            <h2 className="font-display text-4xl font-bold leading-tight sm:text-5xl">Stack</h2>
+          </div>
+          <p className="font-display text-base text-muted sm:text-lg">// the toolbox</p>
         </div>
 
         {/* Groups */}
         <div className="grid gap-x-16 gap-y-9 sm:grid-cols-2">
           {skills.map((group) => (
             <div key={group.group}>
-              <h3 className="mb-3 text-sm font-bold text-neutral-700">{group.group}</h3>
+              <h3 className="mb-3 font-mono text-xs font-semibold uppercase tracking-widest text-muted">// {group.group}</h3>
 
               <ul className="flex flex-wrap gap-2">
                 {group.items.map((item) => {
@@ -132,6 +129,7 @@ export function Skills() {
             </div>
           ))}
         </div>
+        <div aria-hidden="true" className="mt-10 border-t border-dashed border-ink/30 sm:mt-14" />
       </div>
     </section>
   );

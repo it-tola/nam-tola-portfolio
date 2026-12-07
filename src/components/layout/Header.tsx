@@ -2,7 +2,6 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import personalLogo from "@/assets/my-personal-logo.jpeg";
 import { nav, profile } from "@/data/profile";
 
 // Section ids taken from nav hrefs such as "#about" or "/#about".
@@ -32,7 +31,7 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
-  const [theme, setTheme] = useState("system");
+  const [theme, setTheme] = useState("dark");
 
   useEffect(() => {
     const saved = window.localStorage.getItem("portfolio-theme");
@@ -104,13 +103,15 @@ export function Header() {
           : "border-transparent bg-paper/70"
       }`}
     >
-      <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-6 py-3">
+      <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3 sm:gap-4 sm:px-6">
         <Link href="/" aria-label={`${profile.name} home`} className="group flex items-center" onClick={() => setOpen(false)}>
           <Image
-            src={personalLogo}
+            src="/namtola-logo.svg"
             alt="Nam Tola logo"
             priority
-            className="h-10 w-[74px] rounded object-cover transition-transform group-hover:-rotate-2"
+            width={74}
+            height={40}
+            className="h-10 w-[74px] object-contain transition-transform group-hover:-rotate-2"
           />
         </Link>
 

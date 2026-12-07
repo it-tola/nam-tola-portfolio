@@ -15,7 +15,7 @@ export function About() {
 
   return (
     <Section id="about" title="About me">
-      <div className="grid items-center gap-10 md:grid-cols-[1.2fr_1fr]">
+      <div className="grid min-w-0 grid-cols-1 items-center gap-8 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:gap-10">
         {/* Left: professional summary */}
         <div>
           <p className="text-xl font-medium leading-relaxed">{lead}</p>

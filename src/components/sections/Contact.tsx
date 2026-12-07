@@ -149,17 +149,18 @@ function InfoCard({ item }: { item: Item }) {
 /* ---------- section ---------- */
 export function Contact() {
   return (
-    <section id="contact" className="px-5 py-14 font-display text-neutral-800 sm:px-8">
+    <section id="contact" className="px-4 py-10 font-display text-neutral-800 sm:px-8 sm:py-14">
       <div className="mx-auto max-w-5xl">
-        <div className="mb-8 flex flex-wrap items-end gap-x-4 gap-y-1">
-          <h2 className="-rotate-2 text-6xl font-bold leading-none">Say hi</h2>
-          <p className="-rotate-2 pb-1 text-xl font-semibold text-red-600">
-            // Phnom Penh, Cambodia · UTC+7
-          </p>
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-x-5 gap-y-2">
+          <div className="flex items-baseline gap-3">
+            <span className="font-mono text-xs font-semibold tracking-widest text-margin">05</span>
+            <h2 className="text-4xl font-bold leading-tight sm:text-5xl">Say hi</h2>
+          </div>
+          <p className="font-display text-base text-muted sm:text-lg">// Phnom Penh · UTC+7</p>
         </div>
 
-        <div className="grid items-start gap-10 lg:grid-cols-[1.1fr_1fr]">
-          <div className="grid items-start gap-3 sm:grid-cols-2">
+        <div className="grid min-w-0 grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-10">
+          <div className="grid min-w-0 grid-cols-1 items-start gap-3 sm:grid-cols-2">
             {columns.map((col, i) => (
               <div key={i} className="flex flex-col gap-3">
                 {col.map((item) => (

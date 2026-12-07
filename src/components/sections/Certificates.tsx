@@ -5,7 +5,7 @@ import { NotebookCard } from "@/components/ui/NotebookCard";
 export function Certificates() {
   return (
     <Section id="certificates" title="Certificates">
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid min-w-0 grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6">
         {certificates.map((c) => (
           <NotebookCard key={c.title} tape>
             <h3 className="text-xl font-bold">{c.title}</h3>
