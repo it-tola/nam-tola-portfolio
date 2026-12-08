@@ -1,5 +1,6 @@
 import type { StaticImageData } from "next/image";
 import fixmaDashboard from "@/assets/image.png";
+import camnoiJournal from "@/assets/journal.png";
 
 // Single source of truth for Nam Tola's portfolio and CV content.
 export const profile = {
@@ -49,6 +50,25 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    slug: "camnoi-journal",
+    title: "CAMNOI Journal Platform",
+    year: "2026",
+    role: "Web Application",
+    summary:
+      "Academic research publishing platform for discovering research, exploring journals, and sharing scholarly work.",
+    description:
+      "CAMNOI is an academic journal platform inspired by Cambodia's heritage, connecting researchers with publications, journals, and conferences.",
+    tags: ["Research", "Publishing", "Web App"],
+    highlights: [
+      "Explore academic research by papers, authors, topics, and keywords.",
+      "Browse journals and conference information.",
+      "Provide a platform for researchers to publish and share their work.",
+    ],
+    image: camnoiJournal,
+    live: "https://camnoi.vercel.app",
+    demoLabel: "Live demo",
+  },
   {
     slug: "loan-origination-system",
     title: "Loan Origination System",
@@ -100,7 +120,7 @@ export const projects: Project[] = [
       "Implemented subject, batch management, and audit tracking functionalities.",
       "Developed batch upload with validation, error handling, and failed-record reporting.",
     ],
-    live: "https://scoring-management-systems.tola-dev001.workers.dev/signin",
+    live: "https://teduconnect.vercel.app/login",
   },
   {
     slug: "fishing-shop",
