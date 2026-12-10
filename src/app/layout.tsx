@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     apple: "/favicon.jpg",
   },
   title: {
-    default: `${profile.name} | ${profile.role}`,
+    default: profile.name,
     template: `%s | ${profile.name}`,
   },
   description: profile.tagline,
@@ -49,14 +49,14 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: siteUrl,
-    title: `${profile.name} | ${profile.role}`,
+    title: profile.name,
     description: profile.tagline,
     siteName: `${profile.name} Portfolio`,
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${profile.name} | ${profile.role}`,
+    title: profile.name,
     description: profile.tagline,
   },
   robots: {
