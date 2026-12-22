@@ -1,6 +1,9 @@
 import type { StaticImageData } from "next/image";
 import fixmaDashboard from "@/assets/image.png";
 import camnoiJournal from "@/assets/journal.png";
+import schoolSystem from "@/assets/school-system.png";
+import tstorekh from "@/assets/tstorekh.png";
+import postStore from "@/assets/post-store.png";
 
 // Single source of truth for Nam Tola's portfolio and CV content.
 export const profile = {
@@ -8,14 +11,14 @@ export const profile = {
   role: "Full-Stack Developer",
   openToWork: true,
   tagline:
-    "Final-year Computer Science & Engineering student building reliable web applications, REST APIs, and online payment integrations.",
+    "Full-Stack Developer & IT Specialist Turning complex problems into clean, scalable digital solutions. Passionate about modern software engineering, AI-driven innovation, and building the future of technology.",
   location: "Khan Pursenchey, Phnom Penh",
   email: "namtola4444@gmail.com",
-  phone: "887991349",
+  phone: "+855 887991349",
   website: "https://namtola.vercel.app",
   websiteLabel: "namtola.vercel.app",
   about: [
-    "Final-year Computer Science and Engineering student and full-stack developer with hands-on experience in web and back-end development, online payment integration, and server configuration. Strong problem-solving skills, clean-code practices and a fast-learning, detail-oriented approach.",
+    "Software Engineer | Full-Stack Developer | IT Specialist I am a results-driven Information Technology professional focused on building modern, high-performance web applications and scalable software systems. With a strong foundation in full-stack development and a passion for emerging technologies like AI, I bridge the gap between complex backend architecture and intuitive user experiences. Always learning, innovating, and ready to solve the next big technical challenge.",
     "Outside of coding, I enjoy researching the tech field, digital designing in Figma, listening to tech podcasts, learning new tools and techniques, and participating in youth and leadership events.",
   ],
   socials: [
@@ -103,7 +106,8 @@ export const projects: Project[] = [
       "Integrated ABA PayWay, Telegram Bot notifications, real-time support chat, and Apache Kafka.",
       "Implemented OAuth 2.0, Spring Security, RBAC, and audit logging.",
     ],
-    live: "https://tolaretail.vercel.app",
+    image: tstorekh,
+    live: "https://tstorekh.ai.studio/",
   },
   {
     slug: "student-management-system",
@@ -120,6 +124,7 @@ export const projects: Project[] = [
       "Implemented subject, batch management, and audit tracking functionalities.",
       "Developed batch upload with validation, error handling, and failed-record reporting.",
     ],
+    image: schoolSystem,
     live: "https://teduconnect.vercel.app/login",
   },
   {
@@ -137,6 +142,8 @@ export const projects: Project[] = [
       "Integrated Bakong KHQR payments and inventory tracking.",
       "Implemented user and admin management with role-based access control.",
     ],
+    image: postStore,
+    live: "https://tstorekh.ai.studio/",
   },
 ];
 

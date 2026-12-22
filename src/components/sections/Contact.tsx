@@ -84,10 +84,10 @@ const github: Item = {
 };
 const phone: Item = {
   label: "Phone",
-  value: "887 991 349",
+  value: "+855 887 991 349",
   href: "tel:887991349",
   icon: <PhoneIcon />,
-  copy: "887991349",
+  copy: "+855 887991349",
 };
 
 const columns: Item[][] = [
@@ -95,7 +95,7 @@ const columns: Item[][] = [
   [telegram, phone],
 ];
 
-/* ---------- pieces ---------- */
+/*  pieces  */
 function CopyButton({ text, label }: { text: string; label: string }) {
   const [copied, setCopied] = useState(false);
 

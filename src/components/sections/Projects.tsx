@@ -1,9 +1,13 @@
 import Link from "next/link";
-import Image from "next/image";
 import { projects } from "@/data/profile";
 import { Section } from "@/components/ui/Section";
 import { NotebookCard } from "@/components/ui/NotebookCard";
 import { TechnologyIcon } from "@/components/ui/Tag";
+import { ProjectImageLightbox } from "@/components/ui/ProjectImageLightbox";
+
+type Project = (typeof projects)[number];
+
+const MAX_TAGS = 5;
 
 function GithubIcon({ className }: { className?: string }) {
   return (
@@ -32,100 +36,133 @@ function GlobeIcon({ className }: { className?: string }) {
   );
 }
 
-const iconButton =
-  "inline-flex h-9 w-9 items-center justify-center rounded-full bg-ink/5 text-ink transition hover:-translate-y-0.5 hover:bg-ink hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
+// Sits above the card-wide link so it stays clickable
+const action =
+  "relative z-10 inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
+
+function Preview({ project: p, wide }: { project: Project; wide: boolean }) {
+  return (
+    // A print taped into the notebook; it straightens when you point at the card
+    <div
+      className={`relative transition-transform duration-300 group-hover:rotate-0 motion-reduce:transition-none ${
+        wide ? "-rotate-1" : "rotate-[0.6deg]"
+      }`}
+    >
+      <span
+        aria-hidden="true"
+        className="absolute -top-3 left-1/2 z-[1] h-6 w-24 -translate-x-1/2 -rotate-3 bg-[#f4d35e]/70"
+      />
+      <div className="relative aspect-video w-full overflow-hidden rounded-lg bg-[#f8f5ec] border-0 shadow-none">
+        {p.image ? (
+          <ProjectImageLightbox
+            image={p.image}
+            title={p.title}
+            fill
+            className="h-full w-full overflow-hidden rounded-lg"
+            imageClassName="object-cover object-top transition-[object-position] duration-[3000ms] ease-in-out group-hover:object-bottom motion-reduce:transition-none"
+            sizes={wide ? "(min-width: 1024px) 55vw, 100vw" : "(min-width: 768px) 45vw, 100vw"}
+          />
+        ) : (
+          <div
+            className="flex h-full w-full items-center justify-center"
+            style={{
+              backgroundImage:
+                "linear-gradient(#cfe3f1 1px, transparent 1px), linear-gradient(90deg, #cfe3f1 1px, transparent 1px)",
+              backgroundSize: "20px 20px",
+            }}
+          >
+            <TechnologyIcon name={p.tags[0]} className="h-20 min-w-20 text-3xl" />
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function ProjectCard({ project: p, wide }: { project: Project; wide: boolean }) {
+  const hidden = p.tags.length - MAX_TAGS;
+
+  return (
+    <NotebookCard className="motion-card group relative flex h-full flex-col !border-0 !ring-0 !outline-none !shadow-none hover:!border-0 hover:!ring-0 hover:!outline-none hover:!shadow-none transition-colors duration-200 hover:bg-black/[0.02]">
+      <div
+        className={`flex h-full min-w-0 flex-col gap-6 pt-2 ${
+          wide ? "lg:grid lg:grid-cols-[1.35fr_1fr] lg:items-center lg:gap-10" : ""
+        }`}
+      >
+        <Preview project={p} wide={wide} />
+
+        <div className="flex min-w-0 flex-1 flex-col">
+          <h3 className={`font-display font-bold ${wide ? "text-3xl sm:text-4xl" : "text-2xl"}`}>
+            {/* ::after stretches this link over the whole card */}
+            <Link
+              href={`/projects/${p.slug}`}
+              className="break-words decoration-brand decoration-4 underline-offset-4 after:absolute after:inset-0 group-hover:underline focus-visible:underline"
+            >
+              {p.title}
+            </Link>
+          </h3>
+          <p className={`mt-2 text-muted ${wide ? "text-lg" : ""}`}>{p.summary}</p>
+
+          <ul aria-label="Built with" className="mt-4 flex flex-wrap gap-x-4 gap-y-2">
+            {p.tags.slice(0, MAX_TAGS).map((t) => (
+              <li key={t} className="inline-flex items-center gap-1.5 text-sm font-medium">
+                <TechnologyIcon name={t} className="h-5 min-w-5 text-[10px]" />
+                {t}
+              </li>
+            ))}
+            {hidden > 0 && <li className="text-sm text-muted">{hidden} more</li>}
+          </ul>
+
+          <div className="mt-auto flex flex-wrap items-center gap-2 pt-6">
+            {p.live && (
+              <a
+                href={p.live}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${p.title}: ${p.demoLabel ?? "Live demo"}`}
+                className={`${action} bg-brand text-white hover:opacity-90`}
+              >
+                <GlobeIcon className="h-4 w-4" />
+                {p.demoLabel ?? "Live demo"}
+              </a>
+            )}
+            {p.repo && (
+              <a
+                href={p.repo}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${p.title} source code on GitHub`}
+                className={`${action} bg-ink/5 text-ink hover:bg-ink/10`}
+              >
+                <GithubIcon className="h-4 w-4" />
+                Code
+              </a>
+            )}
+            <span aria-hidden="true" className="ml-auto text-sm font-semibold text-brand">
+              Read the case
+            </span>
+          </div>
+        </div>
+      </div>
+    </NotebookCard>
+  );
+}
 
 export function Projects() {
+  const oddRest = (projects.length - 1) % 2 === 1;
+
   return (
     <Section id="projects" title="Projects">
-      <div className="grid min-w-0 grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
-        {projects.map((p) => (
-          <NotebookCard key={p.slug} className="motion-card flex flex-col">
-            {/* Preview: same box whether or not there is an image */}
-            <div className="relative mb-4 aspect-video w-full overflow-hidden rounded border-2 border-ink bg-[#f8f5ec]">
-              {p.image ? (
-                <Image
-                  src={p.image}
-                  alt={`${p.title} preview`}
-                  fill
-                  className="object-cover object-top"
-                  sizes="(min-width: 768px) 30vw, 100vw"
-                />
-              ) : (
-                <div
-                  className="flex h-full w-full flex-col items-center justify-center gap-2 px-4 text-center"
-                  style={{
-                    backgroundImage:
-                      "linear-gradient(#cfe3f1 1px, transparent 1px), linear-gradient(90deg, #cfe3f1 1px, transparent 1px)",
-                    backgroundSize: "20px 20px",
-                  }}
-                >
-                  <TechnologyIcon name={p.tags[0]} className="h-14 min-w-14 text-2xl" />
-                  <span className="font-display text-lg font-bold">{p.title}</span>
-                </div>
-              )}
+      <div className="grid min-w-0 grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
+        {projects.map((p, i) => {
+          // First project leads; a lone last card also spans the row
+          const wide = i === 0 || (oddRest && i === projects.length - 1);
+          return (
+            <div key={p.slug} className={`min-w-0 ${wide ? "md:col-span-2" : ""}`}>
+              <ProjectCard project={p} wide={wide} />
             </div>
-
-            <h3 className="flex min-w-0 items-center gap-2 text-xl font-bold sm:text-2xl">
-              <TechnologyIcon name={p.tags[0]} className="h-7 min-w-7 shrink-0 text-sm" />
-              <span className="min-w-0 break-words">{p.title}</span>
-            </h3>
-            <p className="mt-1 flex-1 text-muted">{p.summary}</p>
-
-            {/* Tech stack: one horizontal row, no outlines */}
-            <div className="mt-4">
-              <p className="font-display text-base text-margin">Built with</p>
-              <ul className="-mx-1 mt-1.5 flex flex-nowrap gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                {p.tags.map((t) => (
-                  <li
-                    key={t}
-                    className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md bg-ink/5 py-1 pl-1.5 pr-2.5 text-sm font-medium"
-                  >
-                    <TechnologyIcon name={t} className="h-5 min-w-5 text-[10px]" />
-                    {t}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Actions */}
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-              <Link
-                href={`/projects/${p.slug}`}
-                className="font-semibold text-brand underline underline-offset-4"
-              >
-                Read the case
-              </Link>
-
-              <div className="flex items-center gap-2">
-                {p.repo && (
-                  <a
-                    href={p.repo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${p.title} source code on GitHub`}
-                    title="Source code on GitHub"
-                    className={iconButton}
-                  >
-                    <GithubIcon className="h-[18px] w-[18px]" />
-                  </a>
-                )}
-                {p.live && (
-                  <a
-                    href={p.live}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${p.title}: ${p.demoLabel ?? "Live demo"}`}
-                    title={p.demoLabel ?? "Live demo"}
-                    className={iconButton}
-                  >
-                    <GlobeIcon className="h-[18px] w-[18px]" />
-                  </a>
-                )}
-              </div>
-            </div>
-          </NotebookCard>
-        ))}
+          );
+        })}
       </div>
     </Section>
   );

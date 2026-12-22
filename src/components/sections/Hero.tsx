@@ -61,7 +61,7 @@ const btnLayout =
 export function Hero() {
   return (
     <section className="mx-auto grid max-w-5xl items-center gap-10 px-6 py-32 md:grid-cols-[1.3fr_1fr]">
-      <div className="motion-hero">
+      <div>
         <p className="font-display text-xl text-margin">Hi, I&apos;m {profile.name}</p>
         <h1 className="mt-2 text-5xl font-bold md:text-6xl">
           <span className="marker">{profile.role}</span>
@@ -115,12 +115,13 @@ export function Hero() {
 
       {/* Photo card */}
       <div>
-        <div className="motion-hero-card mx-auto max-w-[260px]">
+        <div className="mx-auto max-w-65">
           <Image
             src={profileImg}
             alt={`${profile.name} profile photo`}
             priority
-            className="aspect-[3/4] w-full object-cover object-[center_18%] contrast-[1.03] saturate-[0.88] sepia-[0.12]"
+            sizes="260px"
+            className="aspect-3/4 w-full object-cover object-[center_18%] contrast-[1.03] saturate-[0.88] sepia-[0.12]"
           />
           <p className="mt-2 text-center font-display text-lg font-bold text-brand">
             Less bugs, more coffee!

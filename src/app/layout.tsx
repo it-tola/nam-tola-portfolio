@@ -6,8 +6,9 @@ import { profile } from "@/data/profile";
 import localFont from "next/font/local";
 
 const caveat = localFont({
-  src: "./fonts/Caveat,Inter,JetBrains_Mono,Kantumruy_Pro,Roboto/Caveat/Caveat-VariableFont_wght.ttf",
+  src: "./fonts/Caveat,Inter,JetBrains_Mono,Kantumruy_Pro,Roboto/Caveat/Caveat-VariableFont_wght.woff2",
   variable: "--font-caveat",
+  weight: "400 700",
   display: "swap",
 });
 import "./globals.css";
@@ -99,7 +100,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <Header />
-        <main className="motion-page relative z-10">{children}</main>
+        <main className="relative z-10">{children}</main>
         <Footer />
       </body>
     </html>

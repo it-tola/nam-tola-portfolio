@@ -1,10 +1,10 @@
 import Link from "next/link";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { projects } from "@/data/profile";
 import { NotebookCard } from "@/components/ui/NotebookCard";
 import { Tag, TechnologyIcon } from "@/components/ui/Tag";
+import { ProjectImageLightbox } from "@/components/ui/ProjectImageLightbox";
 
 export const generateStaticParams = () => projects.map((p) => ({ slug: p.slug }));
 
@@ -55,9 +55,9 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           </p>
           <h1 className="mt-3 flex min-w-0 items-start gap-3 text-4xl font-bold leading-tight sm:text-5xl">
             <TechnologyIcon name={p.tags[0]} className="mt-1 h-9 min-w-9 shrink-0 text-base sm:h-11 sm:min-w-11" />
-            <span className="marker min-w-0 break-words">{p.title}</span>
+            <span className="marker min-w-0 wrap-break-word">{p.title}</span>
           </h1>
-          <p className="mt-3 break-words font-display text-lg text-margin sm:text-xl">{p.role} · {p.year}</p>
+          <p className="mt-3 wrap-break-word font-display text-lg text-margin sm:text-xl">{p.role} · {p.year}</p>
           <div className="mt-6 flex flex-wrap gap-3">
             {p.live && <a href={p.live} target="_blank" rel="noopener noreferrer" className="btn btn-brand">{p.demoLabel ?? "Live demo"} <span aria-hidden="true">→</span></a>}
             {p.repo && <a href={p.repo} target="_blank" rel="noopener noreferrer" className="btn">Source code</a>}
@@ -68,10 +68,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <div className="relative min-w-0 pt-3">
             <span aria-hidden="true" className="tape" />
             <div className="overflow-hidden border-2 border-ink bg-white shadow-[5px_5px_0_var(--color-ink)]">
-              <Image
-                src={p.image}
-                alt={`${p.title} project preview`}
-                className="h-auto w-full object-contain"
+              <ProjectImageLightbox
+                image={p.image}
+                title={p.title}
+                className="block h-auto w-full"
+                imageClassName="h-auto w-full object-contain"
                 priority
                 sizes="(min-width: 768px) 50vw, 100vw"
               />
