@@ -120,6 +120,7 @@ export function Hero() {
             src={profileImg}
             alt={`${profile.name} profile photo`}
             priority
+            fetchPriority="high"
             sizes="260px"
             className="aspect-3/4 w-full object-cover object-[center_18%] contrast-[1.03] saturate-[0.88] sepia-[0.12]"
           />

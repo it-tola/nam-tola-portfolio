@@ -49,15 +49,12 @@ export function Header() {
     setTheme(value);
   };
 
-  // Shadow / border once the page is scrolled, and clear the active link at the very top.
+  // Keep the header style in sync with scrolling; IntersectionObserver handles active links.
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY;
       setScrolled(y > 8);
       if (y < 80) setActive("");
-      else if (window.innerHeight + y >= document.documentElement.scrollHeight - 4 && sectionIds.length) {
-        setActive(sectionIds[sectionIds.length - 1]);
-      }
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });

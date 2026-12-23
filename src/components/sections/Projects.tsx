@@ -60,7 +60,11 @@ function Preview({ project: p, wide }: { project: Project; wide: boolean }) {
             fill
             className="h-full w-full overflow-hidden rounded-lg"
             imageClassName="object-cover object-top transition-[object-position] duration-[3000ms] ease-in-out group-hover:object-bottom motion-reduce:transition-none"
-            sizes={wide ? "(min-width: 1024px) 55vw, 100vw" : "(min-width: 768px) 45vw, 100vw"}
+            sizes={
+              wide
+                ? "(min-width: 1024px) 540px, (min-width: 768px) calc(100vw - 3rem), calc(100vw - 2rem)"
+                : "(min-width: 768px) 45vw, calc(100vw - 2rem)"
+            }
           />
         ) : (
           <div

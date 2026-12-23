@@ -146,7 +146,7 @@ function InfoCard({ item }: { item: Item }) {
   );
 }
 
-/* ---------- section ---------- */
+/*  section  */
 export function Contact() {
   return (
     <section id="contact" className="px-4 py-10 font-display text-neutral-800 sm:px-8 sm:py-14">

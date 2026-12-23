@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { profile } from "@/data/profile";
 
 export function Footer() {
@@ -7,6 +8,7 @@ export function Footer() {
         <p>&copy; {new Date().getFullYear()} {profile.name}.</p>
         <div className="flex flex-wrap gap-x-4 gap-y-2">
           {profile.socials.map((s) => <a key={s.label} href={s.href} className="min-h-11 inline-flex items-center font-semibold text-ink hover:text-brand">{s.label}</a>)}
+          <Link href="/sitemap" className="min-h-11 inline-flex items-center font-semibold text-ink hover:text-brand">Sitemap</Link>
         </div>
       </div>
     </footer>

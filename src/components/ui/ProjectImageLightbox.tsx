@@ -57,6 +57,7 @@ export function ProjectImageLightbox({
           height={fill ? undefined : image.height}
           priority={priority}
           sizes={sizes}
+          quality={fill ? 65 : undefined}
           className={imageClassName}
         />
       </button>
