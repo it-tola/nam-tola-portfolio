@@ -18,7 +18,7 @@ export function About() {
       <div className="grid min-w-0 grid-cols-1 items-center gap-8 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:gap-10">
         {/* Left: professional summary */}
         <div>
-          <p className="text-xl font-medium leading-relaxed">{lead}</p>
+          <p className="text-[16px] font-medium leading-relaxed">{lead}</p>
 
           {rest.length > 0 && (
             <div className="mt-4 max-w-prose space-y-4 text-lg leading-relaxed text-muted">
@@ -30,8 +30,13 @@ export function About() {
 
           <dl className="mt-8 grid gap-3 sm:grid-cols-2">
             {facts.map((f) => (
-              <div key={f.label} className="rounded border-2 border-ink bg-white px-4 py-3">
-                <dt className="font-display text-base text-margin">{f.label}</dt>
+              <div
+                key={f.label}
+                className="rounded border-2 border-ink bg-white px-4 py-3"
+              >
+                <dt className="font-display text-base text-margin">
+                  {f.label}
+                </dt>
                 <dd className="mt-0.5 font-semibold">{f.value}</dd>
               </div>
             ))}
@@ -40,9 +45,14 @@ export function About() {
 
         {/* Right: animated illustration */}
         <div>
-          <NotebookCard tape className="mx-auto w-full max-w-[380px] rotate-1 p-4">
+          <NotebookCard
+            tape
+            className="mx-auto w-full max-w-[380px] rotate-1 p-4"
+          >
             <DevIllustration />
-            <p className="mt-2 text-center font-display text-lg font-bold">Code, coffee, repeat.</p>
+            <p className="mt-2 text-center font-display text-lg font-bold">
+              Code, coffee, repeat.
+            </p>
           </NotebookCard>
         </div>
       </div>
@@ -124,8 +134,24 @@ function DevIllustration() {
       />
 
       {/* Laptop: hard shadow, screen, base */}
-      <rect x="76" y="106" width="260" height="164" rx="12" fill="currentColor" />
-      <rect x="70" y="100" width="260" height="164" rx="12" fill="#fffdf6" stroke="currentColor" strokeWidth="3" />
+      <rect
+        x="76"
+        y="106"
+        width="260"
+        height="164"
+        rx="12"
+        fill="currentColor"
+      />
+      <rect
+        x="70"
+        y="100"
+        width="260"
+        height="164"
+        rx="12"
+        fill="#fffdf6"
+        stroke="currentColor"
+        strokeWidth="3"
+      />
       <path d="M70 124h260" stroke="currentColor" strokeWidth="3" />
       <circle cx="88" cy="112" r="4" fill="#ef4444" />
       <circle cx="102" cy="112" r="4" fill="#f59e0b" />
@@ -137,7 +163,15 @@ function DevIllustration() {
         strokeWidth="3"
         strokeLinejoin="round"
       />
-      <rect x="172" y="264" width="56" height="6" rx="3" fill="currentColor" opacity=".35" />
+      <rect
+        x="172"
+        y="264"
+        width="56"
+        height="6"
+        rx="3"
+        fill="currentColor"
+        opacity=".35"
+      />
 
       {/* Code lines: typed in one after another */}
       <g className="about-ill-line" style={{ animationDelay: "0s" }}>
@@ -159,24 +193,82 @@ function DevIllustration() {
       <g className="about-ill-line" style={{ animationDelay: "2.8s" }}>
         <rect x="92" y="216" width="30" height="8" rx="4" fill="#2d46c9" />
       </g>
-      <rect className="about-ill-cursor" x="92" y="236" width="8" height="14" fill="currentColor" />
+      <rect
+        className="about-ill-cursor"
+        x="92"
+        y="236"
+        width="8"
+        height="14"
+        fill="currentColor"
+      />
 
       {/* Desk line */}
-      <path d="M20 292h360" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeOpacity=".5" />
+      <path
+        d="M20 292h360"
+        stroke="currentColor"
+        strokeWidth="3"
+        strokeLinecap="round"
+        strokeOpacity=".5"
+      />
 
       {/* Coffee mug + steam */}
-      <rect x="356" y="258" width="28" height="30" rx="5" fill="#fff" stroke="currentColor" strokeWidth="3" />
-      <path d="M384 266h4a6 6 0 0 1 0 14h-4" fill="none" stroke="currentColor" strokeWidth="3" />
-      <path d="M361 266h18" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-      <g fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
-        <path className="about-ill-steam" style={{ animationDelay: "0s" }} d="M364 250c-4-5 4-8 0-13" />
-        <path className="about-ill-steam" style={{ animationDelay: "0.5s" }} d="M371 250c-4-5 4-8 0-13" />
-        <path className="about-ill-steam" style={{ animationDelay: "1s" }} d="M378 250c-4-5 4-8 0-13" />
+      <rect
+        x="356"
+        y="258"
+        width="28"
+        height="30"
+        rx="5"
+        fill="#fff"
+        stroke="currentColor"
+        strokeWidth="3"
+      />
+      <path
+        d="M384 266h4a6 6 0 0 1 0 14h-4"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="3"
+      />
+      <path
+        d="M361 266h18"
+        stroke="currentColor"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+      />
+      <g
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+      >
+        <path
+          className="about-ill-steam"
+          style={{ animationDelay: "0s" }}
+          d="M364 250c-4-5 4-8 0-13"
+        />
+        <path
+          className="about-ill-steam"
+          style={{ animationDelay: "0.5s" }}
+          d="M371 250c-4-5 4-8 0-13"
+        />
+        <path
+          className="about-ill-steam"
+          style={{ animationDelay: "1s" }}
+          d="M378 250c-4-5 4-8 0-13"
+        />
       </g>
 
       {/* Floating chips */}
       <g className="about-ill-float" style={{ animationDelay: "0s" }}>
-        <rect x="14" y="62" width="64" height="40" rx="10" fill="#2d46c9" stroke="currentColor" strokeWidth="3" />
+        <rect
+          x="14"
+          y="62"
+          width="64"
+          height="40"
+          rx="10"
+          fill="#2d46c9"
+          stroke="currentColor"
+          strokeWidth="3"
+        />
         <text
           x="46"
           y="88"
@@ -190,7 +282,16 @@ function DevIllustration() {
         </text>
       </g>
       <g className="about-ill-float" style={{ animationDelay: "1.2s" }}>
-        <rect x="318" y="44" width="62" height="40" rx="10" fill="#ffd84d" stroke="currentColor" strokeWidth="3" />
+        <rect
+          x="318"
+          y="44"
+          width="62"
+          height="40"
+          rx="10"
+          fill="#ffd84d"
+          stroke="currentColor"
+          strokeWidth="3"
+        />
         <text
           x="349"
           y="71"
@@ -204,13 +305,33 @@ function DevIllustration() {
         </text>
       </g>
       <g className="about-ill-float" style={{ animationDelay: "2.4s" }}>
-        <circle cx="32" cy="206" r="22" fill="#22c55e" stroke="currentColor" strokeWidth="3" />
-        <path d="m21 206 8 8 14-17" fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+        <circle
+          cx="32"
+          cy="206"
+          r="22"
+          fill="#22c55e"
+          stroke="currentColor"
+          strokeWidth="3"
+        />
+        <path
+          d="m21 206 8 8 14-17"
+          fill="none"
+          stroke="#fff"
+          strokeWidth="4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
       </g>
 
       {/* Sparkles */}
       <g transform="translate(130 48)">
-        <path className="about-ill-twinkle" d="M0-8v16M-8 0h16" stroke="#f59e0b" strokeWidth="3" strokeLinecap="round" />
+        <path
+          className="about-ill-twinkle"
+          d="M0-8v16M-8 0h16"
+          stroke="#f59e0b"
+          strokeWidth="3"
+          strokeLinecap="round"
+        />
       </g>
       <g transform="translate(286 28)">
         <path

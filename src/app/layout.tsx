@@ -1,20 +1,85 @@
 import type { Metadata } from "next";
-import { Source_Sans_3 } from "next/font/google";
+import localFont from "next/font/local";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { profile } from "@/data/profile";
-import localFont from "next/font/local";
+import "./globals.css";
+
 
 const caveat = localFont({
-  src: "./fonts/Caveat,Inter,JetBrains_Mono,Kantumruy_Pro,Roboto/Caveat/Caveat-VariableFont_wght.woff2",
+  src: "./fonts/Caveat/Caveat-VariableFont_wght.woff2",
   variable: "--font-caveat",
   weight: "400 700",
   display: "swap",
 });
-import "./globals.css";
 
-// const caveat = Caveat({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-caveat" });
-const source = Source_Sans_3({ subsets: ["latin"], variable: "--font-source" });
+const inter = localFont({
+  src: [
+    {
+      path: "./fonts/Inter/Inter-VariableFont_opsz,wght.ttf",
+      weight: "100 900",
+      style: "normal",
+    },
+    {
+      path: "./fonts/Inter/Inter-Italic-VariableFont_opsz,wght.ttf",
+      weight: "100 900",
+      style: "italic",
+    },
+  ],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const jetbrainsMono = localFont({
+  src: [
+    {
+      path: "./fonts/JetBrains_Mono/JetBrainsMono-VariableFont_wght.ttf",
+      weight: "100 800",
+      style: "normal",
+    },
+    {
+      path: "./fonts/JetBrains_Mono/JetBrainsMono-Italic-VariableFont_wght.ttf",
+      weight: "100 800",
+      style: "italic",
+    },
+  ],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
+});
+
+const kantumruy = localFont({
+  src: [
+    {
+      path: "./fonts/Kantumruy_Pro/KantumruyPro-VariableFont_wght.ttf",
+      weight: "100 700",
+      style: "normal",
+    },
+    {
+      path: "./fonts/Kantumruy_Pro/KantumruyPro-Italic-VariableFont_wght.ttf",
+      weight: "100 700",
+      style: "italic",
+    },
+  ],
+  variable: "--font-kantumruy",
+  display: "swap",
+});
+
+const roboto = localFont({
+  src: [
+    {
+      path: "./fonts/Roboto/Roboto-VariableFont_wdth,wght.ttf",
+      weight: "100 900",
+      style: "normal",
+    },
+    {
+      path: "./fonts/Roboto/Roboto-Italic-VariableFont_wdth,wght.ttf",
+      weight: "100 900",
+      style: "italic",
+    },
+  ],
+  variable: "--font-roboto",
+  display: "swap",
+});
 
 const siteUrl = profile.website;
 
@@ -75,7 +140,11 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
@@ -93,8 +162,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   };
 
   return (
-    <html lang="en" className={`${caveat.variable} ${source.variable}`}>
-      <body>
+    <html
+      lang="en"
+      className={`${caveat.variable} ${inter.variable} ${jetbrainsMono.variable} ${kantumruy.variable} ${roboto.variable}`}
+    >
+      <body className="font-sans">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

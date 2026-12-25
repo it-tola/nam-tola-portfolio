@@ -11,18 +11,46 @@ const sectionIds = nav
 
 const themeIcons = {
   light: (
-    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
-      <circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      className="h-4 w-4"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+    >
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
     </svg>
   ),
   dark: (
-    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      className="h-4 w-4"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
       <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z" />
     </svg>
   ),
   system: (
-    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="3" y="4" width="18" height="13" rx="2" /><path d="M8 21h8m-4-4v4" />
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      className="h-4 w-4"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <rect x="3" y="4" width="18" height="13" rx="2" />
+      <path d="M8 21h8m-4-4v4" />
     </svg>
   ),
 };
@@ -35,11 +63,13 @@ export function Header() {
 
   useEffect(() => {
     const saved = window.localStorage.getItem("portfolio-theme");
-    if (saved === "light" || saved === "dark" || saved === "system") setTheme(saved);
+    if (saved === "light" || saved === "dark" || saved === "system")
+      setTheme(saved);
   }, []);
 
   useEffect(() => {
-    if (theme === "system") document.documentElement.removeAttribute("data-theme");
+    if (theme === "system")
+      document.documentElement.removeAttribute("data-theme");
     else document.documentElement.dataset.theme = theme;
   }, [theme]);
 
@@ -73,7 +103,7 @@ export function Header() {
           if (entry.isIntersecting) setActive(entry.target.id);
         }
       },
-      { rootMargin: "-40% 0px -55% 0px" }
+      { rootMargin: "-40% 0px -55% 0px" },
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
@@ -101,14 +131,19 @@ export function Header() {
       }`}
     >
       <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3 sm:gap-4 sm:px-6">
-        <Link href="/" aria-label={`${profile.name} home`} className="group flex items-center" onClick={() => setOpen(false)}>
+        <Link
+          href="/"
+          aria-label={`${profile.name} home`}
+          className="group flex items-center"
+          onClick={() => setOpen(false)}
+        >
           <Image
             src="/namtola-logo.svg"
             alt="Nam Tola logo"
             priority
             width={74}
             height={40}
-            className="h-10 w-[74px] object-contain transition-transform group-hover:-rotate-2"
+            className="h-10 w-18.5 object-contain transition-transform group-hover:-rotate-2"
           />
         </Link>
 
@@ -116,25 +151,25 @@ export function Header() {
         <div className="flex items-center gap-2">
           <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
             {nav.map((n) => {
-            const current = isActive(n.href);
-            return (
-              <Link
-                key={n.href}
-                href={n.href}
-                aria-current={current ? "location" : undefined}
-                className={`relative whitespace-nowrap rounded-md px-3 py-2 text-sm font-semibold transition-colors hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
-                  current ? "text-brand" : "text-ink"
-                }`}
-              >
-                {n.label}
-                <span
-                  aria-hidden="true"
-                  className={`absolute inset-x-3 bottom-1 h-0.5 origin-left rounded-full bg-brand transition-transform duration-300 ${
-                    current ? "scale-x-100" : "scale-x-0"
+              const current = isActive(n.href);
+              return (
+                <Link
+                  key={n.href}
+                  href={n.href}
+                  aria-current={current ? "location" : undefined}
+                  className={`relative whitespace-nowrap rounded-md px-3 py-2 text-sm font-semibold transition-colors hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+                    current ? "text-brand" : "text-ink"
                   }`}
-                />
-              </Link>
-            );
+                >
+                  {n.label}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute inset-x-3 bottom-1 h-0.5 origin-left rounded-full bg-brand transition-transform duration-300 ${
+                      current ? "scale-x-100" : "scale-x-0"
+                    }`}
+                  />
+                </Link>
+              );
             })}
           </nav>
           <details className="group relative">
@@ -144,9 +179,19 @@ export function Header() {
               className="flex h-9 cursor-pointer list-none items-center gap-2 border-2 border-ink bg-paper px-2.5 text-xs font-semibold text-ink shadow-[3px_3px_0_var(--color-ink)] transition hover:translate-x-px hover:translate-y-px hover:shadow-[2px_2px_0_var(--color-ink)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand [&::-webkit-details-marker]:hidden"
             >
               {themeIcons[theme as keyof typeof themeIcons]}
-              <span className="hidden sm:inline">{theme === "system" ? "System" : theme === "dark" ? "Dark" : "Light"}</span>
+              <span className="hidden sm:inline">
+                {theme === "system"
+                  ? "System"
+                  : theme === "dark"
+                    ? "Dark"
+                    : "Light"}
+              </span>
             </summary>
-            <div role="group" aria-label="Color theme" className="absolute right-0 top-full z-30 mt-2 min-w-36 border-2 border-ink bg-paper p-1.5 text-ink shadow-[4px_4px_0_var(--color-ink)]">
+            <div
+              role="group"
+              aria-label="Color theme"
+              className="absolute right-0 top-full z-30 mt-2 min-w-36 border-2 border-ink bg-paper p-1.5 text-ink shadow-[4px_4px_0_var(--color-ink)]"
+            >
               {(["system", "light", "dark"] as const).map((option) => (
                 <button
                   key={option}
@@ -185,14 +230,22 @@ export function Header() {
             strokeWidth="2"
             strokeLinecap="round"
           >
-            {open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+            {open ? (
+              <path d="M6 6l12 12M18 6 6 18" />
+            ) : (
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            )}
           </svg>
         </button>
       </div>
 
       {/* Mobile navigation */}
       {open && (
-        <nav id="mobile-nav" aria-label="Mobile" className="border-t border-ink/10 bg-paper/95 md:hidden">
+        <nav
+          id="mobile-nav"
+          aria-label="Mobile"
+          className="border-t border-ink/10 bg-paper/95 md:hidden"
+        >
           <ul className="mx-auto flex max-w-5xl flex-col px-4 py-2">
             {nav.map((n) => {
               const current = isActive(n.href);
@@ -207,7 +260,12 @@ export function Header() {
                     }`}
                   >
                     {n.label}
-                    {current && <span aria-hidden="true" className="h-2 w-2 rounded-full bg-brand" />}
+                    {current && (
+                      <span
+                        aria-hidden="true"
+                        className="h-2 w-2 rounded-full bg-brand"
+                      />
+                    )}
                   </Link>
                 </li>
               );
